@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>AI & Unemployment: Structural Shift</title>
+    
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://d3js.org/d3.v5.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Roboto', "Helvetica Neue", Helvetica, Arial, sans-serif;
+            color: #333;
+            background-color: #fcfcfc;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+            margin-bottom: 50px;
+        }
+        
+        header h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        header .lead {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+
+        .section-title {
+            border-left: 5px solid #1a2a6c;
+            padding-left: 15px;
+            margin-bottom: 30px;
+            color: #1a2a6c;
+            font-weight: 700;
+        }
+
+        .content-block {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            margin-bottom: 60px;
+        }
+
+        .narrative-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            color: #b21f1f;
+            font-weight: bold;
+            background: rgba(178, 31, 31, 0.05);
+            padding: 0 5px;
+        }
+
+        .conclusion-box {
+            background-color: #eef2f3;
+            border-top: 4px solid #1a2a6c;
+            padding: 30px;
+            margin-top: 40px;
+        }
+
+        .chart-wrapper {
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .chart-caption {
+            font-family: "Helvetica Neue", Helvetica, sans-serif;
+            font-size: 14px;
+            color: #777;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .axis path,
+        .axis line {
+            fill: none;
+            stroke: #ddd;
+            shape-rendering: crispEdges;
+        }
+        .axis text {
+            font-family: sans-serif;
+            font-size: 11px;
+            fill: #666;
+        }
+        .line {
+            fill: none;
+            stroke-width: 2.5px;
+        }
+        .grid line {
+            stroke: #eee;
+            stroke-opacity: 0.7;
+            shape-rendering: crispEdges;
+        }
+        .grid path {
+            stroke-width: 0;
+        }
+        
+        .tooltip {
+            position: absolute;
+            text-align: center;
+            padding: 8px 12px;
+            font: 12px sans-serif;
+            background: rgba(0, 0, 0, 0.85);
+            color: white;
+            border-radius: 4px;
+            pointer-events: none;
+            opacity: 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 100;
+        }
+
+        .footer {
+            background: #1a2a6c;
+            color: white;
+            text-align: center;
+            padding: 40px;
+            margin-top: 50px;
+        }
+
+
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <h1>AI & Unemployment</h1>
+        <p class="lead">Not everyone is replaced at once, but those who don't use AI are more likely to be unemployed.</p>
+    </div>
+</header>
+
+<div class="container">
+
+
+    <div class="content-block" id="part1">
+        <h2 class="section-title">Part 1: Has unemployment exploded?</h2>
+        
+        <div class="narrative-text">
+            <p>Media headlines constantly scream "Layoffs, Cost-cutting, AI Investment," making us feel like we've entered the "Era of AI Mass Unemployment." But what does the data say?</p>
+        </div>
+
+        <div class="chart-wrapper" id="chart-unemployment">
+        
+        </div>
+        <p class="chart-caption">Figure 1: Global Unemployment Rates by Region 2019–2024 </p>
+
+        <div class="narrative-text mt-4">
+            <ul>
+                <li><strong>After Nov 2022 (GPT-3.5 Release):</strong> Global unemployment did not show a "cliff-like rise" similar to the pandemic; only North America showed a slight uptick.</li>
+            </ul>
+            <p class="highlight">In other words, since the emergence of Generative AI, the world has NOT entered an era of mass unemployment so far.</p>
+        </div>
+
+        <hr class="my-4">
+
+        <h4 class="font-weight-bold mb-3">Structural Unemployment</h4>
+        <div class="narrative-text">
+            <p>Yet many still feel job hunting is getting harder: higher requirements, fiercer competition. This suggests the problem isn't "whether there are jobs," but "whether the jobs still fit us."</p>
+            <p>In other words, AI may not have significantly pushed up the overall unemployment rate, but it is quietly changing the job structure, causing a new kind of unemployment: <strong>Structural Unemployment</strong> (jobs exist, but skills don't match).</p>
+        </div>
+    </div>
+
+    
+    <div class="content-block" id="part2">
+        <h2 class="section-title">Part 2: How much human work can AI replace now?</h2>
+        <div class="narrative-text">
+            <p>What role does AI actually play in work right now? Will it achieve "100% automation, zero humans" anytime soon?</p>
+        </div>
+
+        <div class="chart-wrapper" id="chart-claude">
+            
+        </div>
+        <p class="chart-caption">Figure 2: Claude Conversation Share - Automation vs Augmentation</p>
+
+        <div class="narrative-text mt-4">
+            <p>This chart illustrates "what AI is doing more of right now."</p>
+            <ul>
+                <li><strong>Augmentation:</strong> Activities like Validation, Task Iteration, and Learning. These activities aim to boost people's productivity and efficiency.</li>
+                <li><strong>Automation:</strong> Direct execution tasks like Feedback loops. The proportion is significantly lower.</li>
+            </ul>
+            <p class="highlight">Judging from the distribution of Claude conversation types, AI is currently primarily focused on 'augmenting human capabilities' rather than completely replacing humans. However, this will reduce the number of employees companies need.</p>
+        </div>
+    </div>
+
+    
+    <div class="content-block" id="part3">
+        <h2 class="section-title">Part 3: AI is creating new jobs.</h2>
+
+        
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="chart-wrapper" id="chart-industries"></div>
+                <p class="chart-caption">Figure 3.1: AI Job Posting Share by Industry in the US (2023 vs 2024)</p>
+                <div class="narrative-text small text-muted text-center mb-4">
+                    AI job share in 2024 > 2023 for most industries. Information, Professional Services, and Finance have the highest shares.
+                </div>
+                <div class="narrative-text">
+                    <p>In just one year, the share of "AI-related jobs" has risen across almost all industries. </p>
+                    <p class="highlight">For job seekers: Jobs haven't disappeared, they have shifted to "people who can use AI."</p>
+                </div>
+            </div>
+        </div>
+        
+        <hr class="my-5">
+
+        
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="chart-wrapper" id="chart-impact"></div>
+                <p class="chart-caption">Figure 3.2: Expected Impact of GenAI on Workforce over Next 3 Years</p>
+                <div class="narrative-text">
+                    <p>Many departments expect to reduce headcount in traditional roles, but simultaneously increase roles requiring AI capabilities.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    
+    <div class="conclusion-box">
+        <h3 class="text-center mb-4">Summary</h3>
+        <div class="narrative-text">
+            <p>Synthesizing the data above: Unemployment hasn't seen an "AI-triggered collapse," but AI is changing the structure of tasks and hiring: automatable tasks are being eaten by AI, and the share of AI jobs across industries is rising.</p>
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <div class="card border-primary h-100">
+                        <div class="card-body">
+                            <h5 class="card-title text-primary">Short Term</h5>
+                            <p class="card-text">AI leads to structural unemployment, as job opportunities increasingly favor people who can use AI and related skills.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card border-danger h-100">
+                        <div class="card-body">
+                            <h5 class="card-title text-danger">Long Term</h5>
+                            <p class="card-text">If AI advances rapidly enough to truly replace human labor, the issue will no longer be individual unemployment, but how society as a whole restructures its systems to adapt.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>&copy; Powered by D3.js & Bootstrap</p>
+</footer>
+
+
+<div id="tooltip" class="tooltip"></div>
+
+<script>
+
+var tooltip = d3.select("#tooltip");
+var colorScheme = d3.scaleOrdinal(d3.schemeCategory10);
+
+
+Promise.all([
+    d3.csv("./unemployment-rate.csv"),
+    d3.csv("./claude.csv"),
+    d3.csv("./Industries.csv"),
+    d3.csv("./impact.csv")
+]).then(function(files) {
+    drawUnemploymentChart(files[0]);
+    drawClaudeChart(files[1]);
+    drawIndustriesChart(files[2]);
+    drawImpactChart(files[3]);
+}).catch(function(err) {
+    console.error("Error loading files: ", err);
+    alert("Data loading failed. Please ensure CSV files are in the same directory.");
+});
+
+
+// Chart 1: Unemployment Trend
+function drawUnemploymentChart(data) {
+    var container = d3.select("#chart-unemployment");
+    var width = container.node().getBoundingClientRect().width;
+    var height = 450;
+    var margin = {top: 30, right: 150, bottom: 50, left: 50};
+    var innerWidth = width - margin.left - margin.right;
+    var innerHeight = height - margin.top - margin.bottom;
+
+    var svg = container.append("svg")
+        .attr("width", width)
+        .attr("height", height)
+        .append("g")
+        .attr("transform", "translate(" + margin.left + "," + margin.top + ")");
+
+    
+    var parseTime = d3.timeParse("%Y");
+    var nestedData = d3.nest()
+        .key(d => d.Entity)
+        .entries(data.filter(d => d.Entity.includes("(WB)")));
+
+    nestedData.forEach(group => {
+        group.values.forEach(d => {
+            d.year = parseTime(d.Year);
+            d.rate = +d["Unemployment, total (% of total labor force) (modeled ILO estimate)"];
+        });
+        group.values.sort((a,b) => a.year - b.year);
+        group.key = group.key.replace(" (WB)", "");
+    });
+
+    var x = d3.scaleTime()
+        .domain(d3.extent(data, d => parseTime(d.Year)))
+        .range([0, innerWidth]);
+    
+    var y = d3.scaleLinear()
+        .domain([0, 12])
+        .range([innerHeight, 0]);
+
+    var color = d3.scaleOrdinal(d3.schemeCategory10);
+
+    svg.append("g")
+        .attr("transform", "translate(0," + innerHeight + ")")
+        .call(d3.axisBottom(x).ticks(5));
+    
+    svg.append("g")
+        .call(d3.axisLeft(y).tickFormat(d => d + "%"));
+
+    svg.append("g")
+        .attr("class", "grid")
+        .call(d3.axisLeft(y).tickSize(-innerWidth).tickFormat(""));
+
+    var line = d3.line()
+        .x(d => x(d.year))
+        .y(d => y(d.rate))
+        .curve(d3.curveMonotoneX);
+
+    svg.selectAll(".line")
+        .data(nestedData)
+        .enter().append("path")
+        .attr("class", "line")
+        .attr("d", d => line(d.values))
+        .style("stroke", d => color(d.key));
+
+    nestedData.forEach(group => {
+        svg.selectAll(".dot-" + group.key.replace(/\s/g, ""))
+            .data(group.values)
+            .enter().append("circle")
+            .attr("r", 4)
+            .attr("cx", d => x(d.year))
+            .attr("cy", d => y(d.rate))
+            .style("fill", color(group.key))
+            .style("opacity", 0)
+            .on("mouseover", function(d) {
+                d3.select(this).style("opacity", 1).attr("r", 6);
+                tooltip.style("opacity", 1);
+                tooltip.html("<strong>" + group.key + "</strong><br>" + 
+                             d3.timeFormat("%Y")(d.year) + ": " + d.rate.toFixed(1) + "%")
+                       .style("left", (d3.event.pageX + 10) + "px")
+                       .style("top", (d3.event.pageY - 28) + "px");
+            })
+            .on("mouseout", function() {
+                d3.select(this).style("opacity", 0).attr("r", 4);
+                tooltip.style("opacity", 0);
+            });
+    });
+
+    var dateGPT = new Date(2022, 10, 1);
+    svg.append("line")
+        .attr("x1", x(dateGPT)).attr("x2", x(dateGPT))
+        .attr("y1", 0).attr("y2", innerHeight)
+        .style("stroke", "red")
+        .style("stroke-dasharray", "5,5")
+        .style("stroke-width", 1.5);
+
+    svg.append("text")
+        .attr("x", x(dateGPT)).attr("y", -10)
+        .style("fill", "red")
+        .style("font-size", "12px")
+        .style("text-anchor", "middle")
+        .text("ChatGPT Released");
+
+    var legend = svg.selectAll(".legend")
+        .data(nestedData)
+        .enter().append("g")
+        .attr("transform", (d, i) => "translate(" + (innerWidth + 10) + "," + (i * 20) + ")");
+    
+    legend.append("rect").attr("width", 10).attr("height", 10).style("fill", d => color(d.key));
+    legend.append("text").attr("x", 15).attr("y", 9).text(d => d.key).style("font-size", "12px");
+}
+
+// Chart 2: Claude Task Types 
+function drawClaudeChart(data) {
+    var container = d3.select("#chart-claude");
+    var width = container.node().getBoundingClientRect().width;
+    var height = 250; 
+    var margin = {top: 20, right: 150, bottom: 40, left: 120};
+    var innerWidth = width - margin.left - margin.right;
+    var innerHeight = height - margin.top - margin.bottom;
+
+    var svg = container.append("svg")
+        .attr("width", width)
+        .attr("height", height)
+        .append("g")
+        .attr("transform", "translate(" + margin.left + "," + margin.top + ")");
+
+    data.forEach(d => {
+        d.value = +d.pct.replace("%", "");
+    });
+
+    var nested = d3.nest()
+        .key(d => d.behavior)
+        .entries(data);
+
+    nested.forEach(group => {
+        var cumSum = 0;
+        group.values.sort((a, b) => b.value - a.value);
+        group.values.forEach(d => {
+            d.x0 = cumSum;
+            cumSum += d.value;
+            d.x1 = cumSum;
+        });
+        group.total = cumSum;
+    });
+
+    var y = d3.scaleBand()
+        .range([innerHeight, 0])
+        .padding(0.4)
+        .domain(["Automation", "Augmentation"]);
+
+    var maxVal = d3.max(nested, d => d.total) || 60; 
+    var x = d3.scaleLinear()
+        .range([0, innerWidth])
+        .domain([0, maxVal * 1.1]); 
+
+    var allTypes = data.map(d => d.interaction_type);
+    var color = d3.scaleOrdinal()
+        .domain(allTypes)
+        .range([
+            "#4e79a7", "#59a14f", "#edc948", 
+            "#e15759", "#f28e2b"             
+        ]);
+
+    svg.append("g")
+        .attr("class", "axis")
+        .call(d3.axisLeft(y));
+
+    svg.append("g")
+        .attr("transform", "translate(0," + innerHeight + ")")
+        .call(d3.axisBottom(x).tickFormat(d => d + "%"));
+
+    var behaviorGroups = svg.selectAll(".behavior-group")
+        .data(nested)
+        .enter().append("g")
+        .attr("transform", d => "translate(0," + y(d.key) + ")");
+
+    behaviorGroups.selectAll("rect")
+        .data(d => d.values)
+        .enter().append("rect")
+        .attr("x", d => x(d.x0))
+        .attr("width", d => x(d.x1) - x(d.x0))
+        .attr("height", y.bandwidth())
+        .style("fill", d => color(d.interaction_type))
+        .style("stroke", "white")
+        .on("mouseover", function(d) {
+            tooltip.style("opacity", 1);
+            tooltip.html("<strong>" + d.interaction_type + "</strong><br>" + 
+                         d.value + "%")
+                   .style("left", (d3.event.pageX + 10) + "px")
+                   .style("top", (d3.event.pageY - 28) + "px");
+            d3.select(this).style("opacity", 0.8);
+        })
+        .on("mouseout", function() {
+            tooltip.style("opacity", 0);
+            d3.select(this).style("opacity", 1);
+        });
+
+    var legend = svg.append("g")
+        .attr("transform", "translate(" + (innerWidth + 20) + ", 0)");
+
+    var types = data.map(d => d.interaction_type); 
+    types.forEach((type, i) => {
+        var g = legend.append("g").attr("transform", "translate(0," + (i * 20) + ")");
+        g.append("rect").attr("width", 10).attr("height", 10).style("fill", color(type));
+        g.append("text").attr("x", 15).attr("y", 9).text(type).style("font-size", "10px");
+    });
+}
+
+// Chart 3.1: Industry AI Job Share
+function drawIndustriesChart(data) {
+    var container = d3.select("#chart-industries");
+    var width = container.node().getBoundingClientRect().width;
+    var height = 500;
+    var margin = {top: 30, right: 50, bottom: 50, left: 200};
+    var innerWidth = width - margin.left - margin.right;
+    var innerHeight = height - margin.top - margin.bottom;
+
+    var svg = container.append("svg")
+        .attr("width", width)
+        .attr("height", height)
+        .append("g")
+        .attr("transform", "translate(" + margin.left + "," + margin.top + ")");
+
+    data.forEach(d => {
+        d.value = +d["AI Job Postings (% of All Job Postings)"].replace("%", "");
+    });
+
+    var sectors = Array.from(new Set(data.map(d => d.Sector)));
+    var sector2024 = {};
+    data.forEach(d => { if(d.Year == "2024") sector2024[d.Sector] = d.value; });
+    sectors.sort((a, b) => (sector2024[a] || 0) - (sector2024[b] || 0));
+
+    var y0 = d3.scaleBand()
+        .domain(sectors)
+        .rangeRound([innerHeight, 0])
+        .paddingInner(0.1);
+
+    var y1 = d3.scaleBand()
+        .domain(["2023", "2024"])
+        .rangeRound([0, y0.bandwidth()])
+        .padding(0.05);
+
+    var x = d3.scaleLinear()
+        .domain([0, d3.max(data, d => d.value)])
+        .rangeRound([0, innerWidth]);
+
+    var color = d3.scaleOrdinal()
+        .domain(["2023", "2024"])
+        .range(["#ccc", "#1a2a6c"]);
+
+    svg.append("g").attr("class", "axis").call(d3.axisLeft(y0));
+    svg.append("g").attr("transform", "translate(0," + innerHeight + ")")
+       .call(d3.axisBottom(x).tickFormat(d => d + "%"));
+
+    svg.append("g").attr("class", "grid").attr("transform", "translate(0," + innerHeight + ")")
+        .call(d3.axisBottom(x).tickSize(-innerHeight).tickFormat(""));
+
+    var group = svg.selectAll(".group")
+        .data(sectors)
+        .enter().append("g")
+        .attr("transform", d => "translate(0," + y0(d) + ")");
+
+    group.selectAll("rect")
+        .data(d => data.filter(item => item.Sector === d))
+        .enter().append("rect")
+        .attr("y", d => y1(d.Year))
+        .attr("height", y1.bandwidth())
+        .attr("x", 0)
+        .attr("width", d => x(d.value))
+        .attr("fill", d => color(d.Year))
+        .on("mouseover", function(d) {
+            tooltip.style("opacity", 1);
+            tooltip.html("<strong>" + d.Sector + " (" + d.Year + ")</strong><br>" + d.value + "%")
+                   .style("left", (d3.event.pageX + 10) + "px")
+                   .style("top", (d3.event.pageY - 28) + "px");
+            d3.select(this).style("opacity", 0.7);
+        })
+        .on("mouseout", function() {
+            tooltip.style("opacity", 0);
+            d3.select(this).style("opacity", 1);
+        });
+
+    var legend = svg.append("g")
+        .attr("transform", "translate(" + (innerWidth - 100) + "," + (innerHeight + 35) + ")");
+    
+    ["2023", "2024"].forEach((year, i) => {
+        var g = legend.append("g").attr("transform", "translate(" + (i * 50) + ",0)");
+        g.append("rect").attr("width", 15).attr("height", 15).attr("fill", color(year));
+        g.append("text").attr("x", 20).attr("y", 12).text(year).style("font-size", "12px");
+    });
+}
+
+// Chart 3.2: Expected Impact 
+function drawImpactChart(data) {
+    var container = d3.select("#chart-impact");
+    var width = container.node().getBoundingClientRect().width;
+    var height = 500;
+    var margin = {top: 30, right: 150, bottom: 50, left: 220};
+    var innerWidth = width - margin.left - margin.right;
+    var innerHeight = height - margin.top - margin.bottom;
+
+    var svg = container.append("svg")
+        .attr("width", width)
+        .attr("height", height)
+        .append("g")
+        .attr("transform", "translate(" + margin.left + "," + margin.top + ")");
+
+    var functions = Array.from(new Set(data.map(d => d.Function)));
+    var responseTypes = [
+        "Decrease by >20%", 
+        "Decrease by 11–20%", 
+        "Decrease by 3–10%", 
+        "Little or no change", 
+        "Increase by 3–10%", 
+        "Increase by 11–20%", 
+        "Increase by >20%", 
+        "Don’t know"
+    ];
+
+    var color = d3.scaleOrdinal()
+        .domain(responseTypes)
+        .range([
+            "#b21f1f", "#d32f2f", "#f44336", 
+            "#e0e0e0",                       
+            "#81c784", "#4caf50", "#2e7d32", 
+            "#9e9e9e"                        
+        ]);
+
+    var stackData = [];
+    functions.forEach(f => {
+        var obj = { Function: f };
+        responseTypes.forEach(r => obj[r] = 0);
+        var rows = data.filter(d => d.Function === f);
+        rows.forEach(r => { obj[r.Response] = +r["% of respondents"]; });
+        stackData.push(obj);
+    });
+
+    stackData.sort((a, b) => {
+        var aSum = a["Increase by >20%"] + a["Increase by 11–20%"];
+        var bSum = b["Increase by >20%"] + b["Increase by 11–20%"];
+        return aSum - bSum;
+    });
+
+    var stack = d3.stack().keys(responseTypes).offset(d3.stackOffsetExpand);
+    var series = stack(stackData);
+
+    var y = d3.scaleBand()
+        .domain(stackData.map(d => d.Function))
+        .range([innerHeight, 0])
+        .padding(0.2);
+
+    var x = d3.scaleLinear().range([0, innerWidth]);
+
+    svg.append("g").attr("class", "axis").call(d3.axisLeft(y));
+    svg.append("g").attr("transform", "translate(0," + innerHeight + ")")
+       .call(d3.axisBottom(x).tickFormat(d3.format(".0%")));
+
+    var layer = svg.selectAll(".layer")
+        .data(series)
+        .enter().append("g")
+        .attr("class", "layer")
+        .attr("fill", d => color(d.key));
+
+    layer.selectAll("rect")
+        .data(d => d)
+        .enter().append("rect")
+        .attr("y", d => y(d.data.Function))
+        .attr("x", d => x(d[0]))
+        .attr("width", d => x(d[1]) - x(d[0]))
+        .attr("height", y.bandwidth())
+        .on("mouseover", function(d) {
+            var key = d3.select(this.parentNode).datum().key;
+            tooltip.style("opacity", 1);
+            tooltip.html("<strong>" + d.data.Function + "</strong><br>" + key)
+                   .style("left", (d3.event.pageX + 10) + "px")
+                   .style("top", (d3.event.pageY - 28) + "px");
+            d3.select(this).style("opacity", 0.8);
+        })
+        .on("mouseout", function() {
+            tooltip.style("opacity", 0);
+            d3.select(this).style("opacity", 1);
+        });
+
+    var legend = svg.append("g")
+        .attr("transform", "translate(" + (innerWidth + 10) + ", 0)");
+
+    responseTypes.forEach((key, i) => {
+        var g = legend.append("g").attr("transform", "translate(0," + (i * 20) + ")");
+        g.append("rect").attr("width", 10).attr("height", 10).attr("fill", color(key));
+        g.append("text").attr("x", 15).attr("y", 9).text(key).style("font-size", "10px");
+    });
+}
+</script>
+
+</body>
+</html>

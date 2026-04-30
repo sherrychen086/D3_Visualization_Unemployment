@@ -1,0 +1,73 @@
+﻿Country,Gender,Economic Activity,Year,Value
+Brazil,Male,Agriculture,2024,1551.223
+Brazil,Male,Non-agriculture,2024,14017.302
+Brazil,Male,Industry,2024,4116.079
+Brazil,Male,Services,2024,9831.81
+Brazil,Female,Agriculture,2024,312.917
+Brazil,Female,Non-agriculture,2024,11054.342
+Brazil,Female,Industry,2024,1261.295
+Brazil,Female,Services,2024,9731.211
+Germany,Male,Agriculture,2024,65.005
+Germany,Male,Non-agriculture,2024,4440.506
+Germany,Male,Industry,2024,1580.397
+Germany,Male,Services,2024,2860.109
+Germany,Female,Agriculture,2024,29.006
+Germany,Female,Non-agriculture,2024,3841.853
+Germany,Female,Industry,2024,467.58
+Germany,Female,Services,2024,3374.273
+Indonesia,Male,Agriculture,2024,4570.957
+Indonesia,Male,Non-agriculture,2024,16244.844
+Indonesia,Male,Industry,2024,5860.94
+Indonesia,Male,Services,2024,10383.904
+Indonesia,Female,Agriculture,2024,1691.499
+Indonesia,Female,Non-agriculture,2024,11362.722
+Indonesia,Female,Industry,2024,2552.901
+Indonesia,Female,Services,2024,8809.822
+India,Male,Agriculture,2024,23398.525
+India,Male,Non-agriculture,2024,62577.748
+India,Male,Industry,2024,30909.964
+India,Male,Services,2024,31667.784
+India,Female,Agriculture,2024,14053.602
+India,Female,Non-agriculture,2024,14969.965
+India,Female,Industry,2024,6290.588
+India,Female,Services,2024,8679.377
+Nigeria,Male,Agriculture,2024,7819.541
+Nigeria,Male,Non-agriculture,2024,9611.912
+Nigeria,Male,Industry,2024,2177.946
+Nigeria,Male,Services,2024,4236.477
+Nigeria,Female,Agriculture,2024,4060.675
+Nigeria,Female,Non-agriculture,2024,13309.905
+Nigeria,Female,Industry,2024,2291.015
+Nigeria,Female,Services,2024,6758.151
+Philippines,Male,Agriculture,2024,1787.412
+Philippines,Male,Non-agriculture,2024,5825.034
+Philippines,Male,Industry,2024,1926.159
+Philippines,Male,Services,2024,3898.875
+Philippines,Female,Agriculture,2024,486.596
+Philippines,Female,Non-agriculture,2024,4442.087
+Philippines,Female,Industry,2024,450.791
+Philippines,Female,Services,2024,3991.297
+United States of America,Male,Agriculture,2024,347.14
+United States of America,Male,Non-agriculture,2024,18545.208
+United States of America,Male,Industry,2024,4724.979
+United States of America,Male,Services,2024,13820.228
+United States of America,Female,Agriculture,2024,155.354
+United States of America,Female,Non-agriculture,2024,17679.053
+United States of America,Female,Industry,2024,1173.214
+United States of America,Female,Services,2024,16505.839
+Viet Nam,Male,Agriculture,2024,1221.9
+Viet Nam,Male,Non-agriculture,2024,4132.773
+Viet Nam,Male,Industry,2024,2112.711
+Viet Nam,Male,Services,2024,1759.804
+Viet Nam,Female,Agriculture,2024,827.507
+Viet Nam,Female,Non-agriculture,2024,3888.178
+Viet Nam,Female,Industry,2024,1750.707
+Viet Nam,Female,Services,2024,1831.634
+South Africa,Male,Agriculture,2024,172.784
+South Africa,Male,Non-agriculture,2024,1686.655
+South Africa,Male,Industry,2024,474.893
+South Africa,Male,Services,2024,1211.762
+South Africa,Female,Agriculture,2024,66.339
+South Africa,Female,Non-agriculture,2024,1271.317
+South Africa,Female,Industry,2024,156.341
+South Africa,Female,Services,2024,1114.7

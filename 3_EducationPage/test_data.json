@@ -1,0 +1,255 @@
+{
+  "Afghanistan": {
+    "country_code": "AFG",
+    "data": [
+      {
+        "year": 2014,
+        "basic": 7.38,
+        "intermediate": 10.621,
+        "advanced": 7.86
+      },
+      {
+        "year": 2017,
+        "basic": 12.283,
+        "intermediate": 16.155,
+        "advanced": 15.46
+      },
+      {
+        "year": 2020,
+        "basic": 12.036,
+        "intermediate": 12.157,
+        "advanced": 14.406
+      },
+      {
+        "year": 2021,
+        "basic": 6.034,
+        "intermediate": 9.459,
+        "advanced": 9.797
+      }
+    ]
+  },
+  "Africa Western and Central": {
+    "country_code": "AFW",
+    "data": [
+      {
+        "year": 2019,
+        "basic": 7.266105121566613,
+        "intermediate": 13.058594025434623,
+        "advanced": 16.059770452953753
+      },
+      {
+        "year": 2022,
+        "basic": 2.4967440022691174,
+        "intermediate": 5.190637044729574,
+        "advanced": 7.2488522864449685
+      }
+    ]
+  },
+  "Angola": {
+    "country_code": "AGO",
+    "data": [
+      {
+        "year": 2004,
+        "basic": 31.376,
+        "intermediate": 17.843,
+        "advanced": 15.889
+      },
+      {
+        "year": 2009,
+        "basic": 6.696,
+        "intermediate": 9.145,
+        "advanced": 6.12
+      },
+      {
+        "year": 2011,
+        "basic": 14.498,
+        "intermediate": 15.805,
+        "advanced": 12.64
+      },
+      {
+        "year": 2014,
+        "basic": 14.927,
+        "intermediate": 13.846,
+        "advanced": 5.751
+      },
+      {
+        "year": 2019,
+        "basic": 14.944,
+        "intermediate": 30.302,
+        "advanced": 18.591
+      },
+      {
+        "year": 2021,
+        "basic": 12.224,
+        "intermediate": 29.403,
+        "advanced": 17.111
+      }
+    ]
+  },
+  "Albania": {
+    "country_code": "ALB",
+    "data": [
+      {
+        "year": 2002,
+        "basic": 3.937,
+        "intermediate": 7.482,
+        "advanced": 2.32
+      },
+      {
+        "year": 2005,
+        "basic": 9.311,
+        "intermediate": 7.88,
+        "advanced": 4.206
+      },
+      {
+        "year": 2007,
+        "basic": 14.214,
+        "intermediate": 18.233,
+        "advanced": 15.613
+      },
+      {
+        "year": 2008,
+        "basic": 11.371,
+        "intermediate": 15.606,
+        "advanced": 12.678
+      },
+      {
+        "year": 2009,
+        "basic": 11.55,
+        "intermediate": 15.602,
+        "advanced": 16.203
+      },
+      {
+        "year": 2010,
+        "basic": 12.739,
+        "intermediate": 15.76,
+        "advanced": 14.145
+      },
+      {
+        "year": 2011,
+        "basic": 12.307,
+        "intermediate": 14.602,
+        "advanced": 15.603
+      },
+      {
+        "year": 2012,
+        "basic": 11.781,
+        "intermediate": 14.834,
+        "advanced": 15.773
+      },
+      {
+        "year": 2013,
+        "basic": 14.055,
+        "intermediate": 18.797,
+        "advanced": 14.9
+      },
+      {
+        "year": 2014,
+        "basic": 15.072,
+        "intermediate": 21.779,
+        "advanced": 17.843
+      },
+      {
+        "year": 2015,
+        "basic": 13.5,
+        "intermediate": 20.502,
+        "advanced": 19.276
+      },
+      {
+        "year": 2016,
+        "basic": 12.916,
+        "intermediate": 17.652,
+        "advanced": 17.054
+      },
+      {
+        "year": 2017,
+        "basic": 12.24,
+        "intermediate": 15.294,
+        "advanced": 13.694
+      },
+      {
+        "year": 2018,
+        "basic": 9.907,
+        "intermediate": 14.232,
+        "advanced": 14.014
+      },
+      {
+        "year": 2019,
+        "basic": 8.687,
+        "intermediate": 14.259,
+        "advanced": 12.296
+      },
+      {
+        "year": 2020,
+        "basic": 9.345,
+        "intermediate": 13.559,
+        "advanced": 12.54
+      },
+      {
+        "year": 2021,
+        "basic": 10.109,
+        "intermediate": 13.279,
+        "advanced": 10.379
+      },
+      {
+        "year": 2022,
+        "basic": 9.437,
+        "intermediate": 12.355,
+        "advanced": 10.228
+      },
+      {
+        "year": 2023,
+        "basic": 9.694,
+        "intermediate": 12.823,
+        "advanced": 8.947
+      }
+    ]
+  },
+  "United Arab Emirates": {
+    "country_code": "ARE",
+    "data": [
+      {
+        "year": 1995,
+        "basic": 1.64,
+        "intermediate": 2.53,
+        "advanced": 2.16
+      },
+      {
+        "year": 2005,
+        "basic": 2.58,
+        "intermediate": 3.9,
+        "advanced": 4.05
+      },
+      {
+        "year": 2017,
+        "basic": 1.091,
+        "intermediate": 3.969,
+        "advanced": 3.818
+      },
+      {
+        "year": 2018,
+        "basic": 1.226,
+        "intermediate": 3.394,
+        "advanced": 3.33
+      },
+      {
+        "year": 2021,
+        "basic": 0.249,
+        "intermediate": 5.471,
+        "advanced": 4.214
+      },
+      {
+        "year": 2022,
+        "basic": 0.421,
+        "intermediate": 1.025,
+        "advanced": 4.117
+      },
+      {
+        "year": 2023,
+        "basic": 1.232,
+        "intermediate": 2.786,
+        "advanced": 2.659
+      }
+    ]
+  }
+}

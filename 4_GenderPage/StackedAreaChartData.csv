@@ -1,0 +1,511 @@
+﻿Country,Gender,Duration,Year,Value
+Australia,Male,<6 months,2024,118.331
+Australia,Male,6-12 months,2024,26.655
+Australia,Male,>12 months,2024,30.017
+Australia,Female,<6 months,2024,91.524
+Australia,Female,6-12 months,2024,16.445
+Australia,Female,>12 months,2024,16.832
+Australia,Male,<6 months,2023,105.952
+Australia,Male,6-12 months,2023,19.469
+Australia,Male,>12 months,2023,23.817
+Australia,Female,<6 months,2023,91.696
+Australia,Female,6-12 months,2023,13.689
+Australia,Female,>12 months,2023,10.9
+Australia,Male,<6 months,2022,96.119
+Australia,Male,6-12 months,2022,18.861
+Australia,Male,>12 months,2022,29.872
+Australia,Female,<6 months,2022,80.999
+Australia,Female,6-12 months,2022,11.883
+Australia,Female,>12 months,2022,18.953
+Australia,Male,<6 months,2021,110.459
+Australia,Male,6-12 months,2021,26.925
+Australia,Male,>12 months,2021,47.212
+Australia,Female,<6 months,2021,92.54
+Australia,Female,6-12 months,2021,16.992
+Australia,Female,>12 months,2021,27.167
+Australia,Male,<6 months,2020,139.042
+Australia,Male,6-12 months,2020,39.253
+Australia,Male,>12 months,2020,44.421
+Australia,Female,<6 months,2020,122.006
+Australia,Female,6-12 months,2020,29.587
+Australia,Female,>12 months,2020,29.06
+Australia,Male,<6 months,2019,114.133
+Australia,Male,6-12 months,2019,30.844
+Australia,Male,>12 months,2019,40.362
+Australia,Female,<6 months,2019,99.944
+Australia,Female,6-12 months,2019,22.584
+Australia,Female,>12 months,2019,26.308
+Australia,Male,<6 months,2018,122.425
+Australia,Male,6-12 months,2018,29.855
+Australia,Male,>12 months,2018,36.277
+Australia,Female,<6 months,2018,103.654
+Australia,Female,6-12 months,2018,22.323
+Australia,Female,>12 months,2018,27.84
+Brazil,Male,<6 months,2024,1045.448
+Brazil,Male,6-12 months,2024,249.362
+Brazil,Male,>12 months,2024,475.8
+Brazil,Female,<6 months,2024,1015.096
+Brazil,Female,6-12 months,2024,292.827
+Brazil,Female,>12 months,2024,648.132
+Brazil,Male,<6 months,2023,1179.549
+Brazil,Male,6-12 months,2023,295.529
+Brazil,Male,>12 months,2023,604.133
+Brazil,Female,<6 months,2023,1119.962
+Brazil,Female,6-12 months,2023,332.402
+Brazil,Female,>12 months,2023,795.946
+Brazil,Male,<6 months,2022,1279.724
+Brazil,Male,6-12 months,2022,313.191
+Brazil,Male,>12 months,2022,823.167
+Brazil,Female,<6 months,2022,1217.352
+Brazil,Female,6-12 months,2022,370.915
+Brazil,Female,>12 months,2022,1157.848
+Brazil,Male,<6 months,2021,1346.252
+Brazil,Male,6-12 months,2021,633.654
+Brazil,Male,>12 months,2021,1351.987
+Brazil,Female,<6 months,2021,1281.449
+Brazil,Female,6-12 months,2021,652.798
+Brazil,Female,>12 months,2021,1819.78
+Brazil,Male,<6 months,2020,1726.89
+Brazil,Male,6-12 months,2020,701.318
+Brazil,Male,>12 months,2020,1127.513
+Brazil,Female,<6 months,2020,1471.215
+Brazil,Female,6-12 months,2020,740.849
+Brazil,Female,>12 months,2020,1449.562
+Brazil,Male,<6 months,2019,1641.262
+Brazil,Male,6-12 months,2019,525.894
+Brazil,Male,>12 months,2019,1169.573
+Brazil,Female,<6 months,2019,1510.534
+Brazil,Female,6-12 months,2019,588.781
+Brazil,Female,>12 months,2019,1596.361
+Brazil,Male,<6 months,2018,1723.148
+Brazil,Male,6-12 months,2018,576.045
+Brazil,Male,>12 months,2018,1234.954
+Brazil,Female,<6 months,2018,1459.36
+Brazil,Female,6-12 months,2018,608.787
+Brazil,Female,>12 months,2018,1598.742
+Brazil,Male,<6 months,2017,1673.834
+Brazil,Male,6-12 months,2017,675.593
+Brazil,Male,>12 months,2017,1277.737
+Brazil,Female,<6 months,2017,1429.038
+Brazil,Female,6-12 months,2017,689.593
+Brazil,Female,>12 months,2017,1656.218
+Brazil,Male,<6 months,2016,1523.271
+Brazil,Male,6-12 months,2016,692.931
+Brazil,Male,>12 months,2016,1113.939
+Brazil,Female,<6 months,2016,1301.437
+Brazil,Female,6-12 months,2016,698.212
+Brazil,Female,>12 months,2016,1448.812
+Brazil,Male,<6 months,2012,1614.058
+Brazil,Male,6-12 months,2012,461.773
+Brazil,Male,>12 months,2012,641.652
+Brazil,Female,<6 months,2012,1890.229
+Brazil,Female,6-12 months,2012,543.712
+Brazil,Female,>12 months,2012,804.388
+Germany,Male,<6 months,2023,176.634
+Germany,Male,6-12 months,2023,30.169
+Germany,Male,>12 months,2023,46.815
+Germany,Female,<6 months,2023,144.172
+Germany,Female,6-12 months,2023,18.549
+Germany,Female,>12 months,2023,26.499
+Germany,Male,<6 months,2022,155.597
+Germany,Male,6-12 months,2022,39.183
+Germany,Male,>12 months,2022,53.418
+Germany,Female,<6 months,2022,130.658
+Germany,Female,6-12 months,2022,17.747
+Germany,Female,>12 months,2022,33.746
+Germany,Male,<6 months,2021,179.068
+Germany,Male,6-12 months,2021,44.836
+Germany,Male,>12 months,2021,57.935
+Germany,Female,<6 months,2021,148.936
+Germany,Female,6-12 months,2021,29.185
+Germany,Female,>12 months,2021,31.927
+Germany,Male,<6 months,2020,216.75
+Germany,Male,6-12 months,2020,57.175
+Germany,Male,>12 months,2020,44.519
+Germany,Female,<6 months,2020,151.135
+Germany,Female,6-12 months,2020,43.373
+Germany,Female,>12 months,2020,29.394
+Germany,Male,<6 months,2019,154.351
+Germany,Male,6-12 months,2019,38.946
+Germany,Male,>12 months,2019,68.108
+Germany,Female,<6 months,2019,107.771
+Germany,Female,6-12 months,2019,22.211
+Germany,Female,>12 months,2019,29.923
+Germany,Male,<6 months,2018,165.011
+Germany,Male,6-12 months,2018,43.299
+Germany,Male,>12 months,2018,76.692
+Germany,Female,<6 months,2018,103.971
+Germany,Female,6-12 months,2018,22.586
+Germany,Female,>12 months,2018,39.545
+Germany,Male,<6 months,2017,174.984
+Germany,Male,6-12 months,2017,50.71
+Germany,Male,>12 months,2017,85.702
+Germany,Female,<6 months,2017,119.437
+Germany,Female,6-12 months,2017,29.894
+Germany,Female,>12 months,2017,47.928
+Germany,Male,<6 months,2016,185.103
+Germany,Male,6-12 months,2016,47.38
+Germany,Male,>12 months,2016,87.68
+Germany,Female,<6 months,2016,132.347
+Germany,Female,6-12 months,2016,31.081
+Germany,Female,>12 months,2016,43.468
+Germany,Male,<6 months,2015,171.233
+Germany,Male,6-12 months,2015,57.061
+Germany,Male,>12 months,2015,96.12
+Germany,Female,<6 months,2015,133.946
+Germany,Female,6-12 months,2015,34.043
+Germany,Female,>12 months,2015,51.626
+Germany,Male,<6 months,2014,174.475
+Germany,Male,6-12 months,2014,59.375
+Germany,Male,>12 months,2014,99.524
+Germany,Female,<6 months,2014,141.638
+Germany,Female,6-12 months,2014,38.946
+Germany,Female,>12 months,2014,54.897
+Germany,Male,<6 months,2013,197.023
+Germany,Male,6-12 months,2013,61.844
+Germany,Male,>12 months,2013,95.82
+Germany,Female,<6 months,2013,148.823
+Germany,Female,6-12 months,2013,37.552
+Germany,Female,>12 months,2013,61.667
+Germany,Male,<6 months,2012,185.561
+Germany,Male,6-12 months,2012,61.51
+Germany,Male,>12 months,2012,99.474
+Germany,Female,<6 months,2012,155.072
+Germany,Female,6-12 months,2012,37.217
+Germany,Female,>12 months,2012,69.789
+Germany,Male,<6 months,2011,205.03
+Germany,Male,6-12 months,2011,74.822
+Germany,Male,>12 months,2011,129.845
+Germany,Female,<6 months,2011,163.978
+Germany,Female,6-12 months,2011,54.115
+Germany,Female,>12 months,2011,61.317
+Germany,Male,<6 months,2010,222.336
+Germany,Male,6-12 months,2010,99.037
+Germany,Male,>12 months,2010,150.616
+Germany,Female,<6 months,2010,172.632
+Germany,Female,6-12 months,2010,48.076
+Germany,Female,>12 months,2010,99.651
+Indonesia,Male,<6 months,2023,1037.485
+Indonesia,Male,6-12 months,2023,255.466
+Indonesia,Male,>12 months,2023,829.85
+Indonesia,Female,<6 months,2023,681.41
+Indonesia,Female,6-12 months,2023,162.153
+Indonesia,Female,>12 months,2023,473.939
+Indonesia,Male,<6 months,2022,925.095
+Indonesia,Male,6-12 months,2022,319.316
+Indonesia,Male,>12 months,2022,978.288
+Indonesia,Female,<6 months,2022,601.101
+Indonesia,Female,6-12 months,2022,203.877
+Indonesia,Female,>12 months,2022,567.526
+Indonesia,Male,<6 months,2021,1010.654
+Indonesia,Male,6-12 months,2021,435.06
+Indonesia,Male,>12 months,2021,884.404
+Indonesia,Female,<6 months,2021,635.792
+Indonesia,Female,6-12 months,2021,243.257
+Indonesia,Female,>12 months,2021,434.067
+Indonesia,Male,<6 months,2020,1562.251
+Indonesia,Male,6-12 months,2020,454.674
+Indonesia,Male,>12 months,2020,538.597
+Indonesia,Female,<6 months,2020,1010.803
+Indonesia,Female,6-12 months,2020,244.844
+Indonesia,Female,>12 months,2020,276.038
+Indonesia,Male,<6 months,2019,1471.619
+Indonesia,Male,6-12 months,2019,406.144
+Indonesia,Male,>12 months,2019,409.19
+Indonesia,Female,<6 months,2019,977.334
+Indonesia,Female,6-12 months,2019,247.489
+Indonesia,Female,>12 months,2019,203.098
+Indonesia,Male,<6 months,2018,1784.651
+Indonesia,Male,6-12 months,2018,496.06
+Indonesia,Male,>12 months,2018,407.964
+Indonesia,Female,<6 months,2018,1100.766
+Indonesia,Female,6-12 months,2018,312.741
+Indonesia,Female,>12 months,2018,261.161
+Indonesia,Male,<6 months,2017,1463.271
+Indonesia,Male,6-12 months,2017,448.128
+Indonesia,Male,>12 months,2017,380.506
+Indonesia,Female,<6 months,2017,962.085
+Indonesia,Female,6-12 months,2017,247.893
+Indonesia,Female,>12 months,2017,185.888
+Indonesia,Male,<6 months,2016,1524.484
+Indonesia,Male,6-12 months,2016,560.351
+Indonesia,Male,>12 months,2016,443.824
+Indonesia,Female,<6 months,2016,926.063
+Indonesia,Female,6-12 months,2016,312.482
+Indonesia,Female,>12 months,2016,245.879
+Indonesia,Male,<6 months,2015,1064.477
+Indonesia,Male,6-12 months,2015,402.875
+Indonesia,Male,>12 months,2015,1244.214
+Indonesia,Female,<6 months,2015,706.653
+Indonesia,Female,6-12 months,2015,272.042
+Indonesia,Female,>12 months,2015,741.808
+Indonesia,Male,<6 months,2014,1006.504
+Indonesia,Male,6-12 months,2014,420.051
+Indonesia,Male,>12 months,2014,914.492
+Indonesia,Female,<6 months,2014,635.824
+Indonesia,Female,6-12 months,2014,243.449
+Indonesia,Female,>12 months,2014,585.981
+Indonesia,Male,<6 months,2013,1040.418
+Indonesia,Male,6-12 months,2013,399.456
+Indonesia,Male,>12 months,2013,996.845
+Indonesia,Female,<6 months,2013,672.473
+Indonesia,Female,6-12 months,2013,257.312
+Indonesia,Female,>12 months,2013,592
+Indonesia,Male,<6 months,2012,1000.576
+Indonesia,Male,6-12 months,2012,354.356
+Indonesia,Male,>12 months,2012,1028.863
+Indonesia,Female,<6 months,2012,741.58
+Indonesia,Female,6-12 months,2012,234.492
+Indonesia,Female,>12 months,2012,624.92
+Indonesia,Male,<6 months,2011,845.454
+Indonesia,Male,6-12 months,2011,377.707
+Indonesia,Male,>12 months,2011,1174.802
+Indonesia,Female,<6 months,2011,569.798
+Indonesia,Female,6-12 months,2011,223.178
+Indonesia,Female,>12 months,2011,752.324
+Indonesia,Male,<6 months,2010,816.958
+Indonesia,Male,6-12 months,2010,384.908
+Indonesia,Male,>12 months,2010,1390.403
+Indonesia,Female,<6 months,2010,626.657
+Indonesia,Female,6-12 months,2010,266.11
+Indonesia,Female,>12 months,2010,957.168
+Republic of Korea,Male,<6 months,2024,98.622
+Republic of Korea,Male,6-12 months,2024,9.312
+Republic of Korea,Male,>12 months,2024,1.015
+Republic of Korea,Female,<6 months,2024,106.092
+Republic of Korea,Female,6-12 months,2024,6.603
+Republic of Korea,Female,>12 months,2024,
+Republic of Korea,Male,<6 months,2023,114.72
+Republic of Korea,Male,6-12 months,2023,7.668
+Republic of Korea,Male,>12 months,2023,0.825
+Republic of Korea,Female,<6 months,2023,97.677
+Republic of Korea,Female,6-12 months,2023,6.05
+Republic of Korea,Female,>12 months,2023,
+Republic of Korea,Male,<6 months,2022,120.203
+Republic of Korea,Male,6-12 months,2022,10.549
+Republic of Korea,Male,>12 months,2022,2.104
+Republic of Korea,Female,<6 months,2022,118.657
+Republic of Korea,Female,6-12 months,2022,7.436
+Republic of Korea,Female,>12 months,2022,0.527
+Republic of Korea,Male,<6 months,2021,152.987
+Republic of Korea,Male,6-12 months,2021,12.77
+Republic of Korea,Male,>12 months,2021,1.724
+Republic of Korea,Female,<6 months,2021,135.263
+Republic of Korea,Female,6-12 months,2021,7.42
+Republic of Korea,Female,>12 months,2021,
+Republic of Korea,Male,<6 months,2020,177.949
+Republic of Korea,Male,6-12 months,2020,11.983
+Republic of Korea,Male,>12 months,2020,
+Republic of Korea,Female,<6 months,2020,155.929
+Republic of Korea,Female,6-12 months,2020,6.817
+Republic of Korea,Female,>12 months,2020,
+Republic of Korea,Male,<6 months,2019,179.934
+Republic of Korea,Male,6-12 months,2019,15
+Republic of Korea,Male,>12 months,2019,0.498
+Republic of Korea,Female,<6 months,2019,159.239
+Republic of Korea,Female,6-12 months,2019,14.315
+Republic of Korea,Female,>12 months,2019,
+Republic of Korea,Male,<6 months,2018,186.351
+Republic of Korea,Male,6-12 months,2018,17.429
+Republic of Korea,Male,>12 months,2018,2.091
+Republic of Korea,Female,<6 months,2018,164.922
+Republic of Korea,Female,6-12 months,2018,16.64
+Republic of Korea,Female,>12 months,2018,1.19
+Republic of Korea,Male,<6 months,2017,205.323
+Republic of Korea,Male,6-12 months,2017,19.433
+Republic of Korea,Male,>12 months,2017,1.058
+Republic of Korea,Female,<6 months,2017,160.644
+Republic of Korea,Female,6-12 months,2017,15.445
+Republic of Korea,Female,>12 months,2017,1.623
+Republic of Korea,Male,<6 months,2016,202.699
+Republic of Korea,Male,6-12 months,2016,15.295
+Republic of Korea,Male,>12 months,2016,0.993
+Republic of Korea,Female,<6 months,2016,171.94
+Republic of Korea,Female,6-12 months,2016,17.216
+Republic of Korea,Female,>12 months,2016,0.679
+Republic of Korea,Male,<6 months,2015,194.881
+Republic of Korea,Male,6-12 months,2015,9.943
+Republic of Korea,Male,>12 months,2015,
+Republic of Korea,Female,<6 months,2015,154.86
+Republic of Korea,Female,6-12 months,2015,9.451
+Republic of Korea,Female,>12 months,2015,
+United States of America,Male,<6 months,2024,1209.027
+United States of America,Male,6-12 months,2024,191.402
+United States of America,Male,>12 months,2024,154.851
+United States of America,Female,<6 months,2024,1018.448
+United States of America,Female,6-12 months,2024,149.477
+United States of America,Female,>12 months,2024,87.616
+United States of America,Male,<6 months,2023,1143.79
+United States of America,Male,6-12 months,2023,157.429
+United States of America,Male,>12 months,2023,129.533
+United States of America,Female,<6 months,2023,923.696
+United States of America,Female,6-12 months,2023,110.987
+United States of America,Female,>12 months,2023,77.312
+United States of America,Male,<6 months,2022,1077.849
+United States of America,Male,6-12 months,2022,127.75
+United States of America,Male,>12 months,2022,165.01
+United States of America,Female,<6 months,2022,928.222
+United States of America,Female,6-12 months,2022,88.216
+United States of America,Female,>12 months,2022,96.018
+United States of America,Male,<6 months,2021,1186.314
+United States of America,Male,6-12 months,2021,280.038
+United States of America,Male,>12 months,2021,270.16
+United States of America,Female,<6 months,2021,966.906
+United States of America,Female,6-12 months,2021,206.751
+United States of America,Female,>12 months,2021,215.063
+United States of America,Male,<6 months,2020,2052.493
+United States of America,Male,6-12 months,2020,313.392
+United States of America,Male,>12 months,2020,133.357
+United States of America,Female,<6 months,2020,1912.618
+United States of America,Female,6-12 months,2020,238.242
+United States of America,Female,>12 months,2020,99.505
+United States of America,Male,<6 months,2019,1132.255
+United States of America,Male,6-12 months,2019,159.141
+United States of America,Male,>12 months,2019,155.07
+United States of America,Female,<6 months,2019,916.282
+United States of America,Female,6-12 months,2019,101.721
+United States of America,Female,>12 months,2019,86.045
+United States of America,Male,<6 months,2018,1153.633
+United States of America,Male,6-12 months,2018,151.601
+United States of America,Male,>12 months,2018,141.525
+United States of America,Female,<6 months,2018,978.744
+United States of America,Female,6-12 months,2018,113.456
+United States of America,Female,>12 months,2018,89.93
+United States of America,Male,<6 months,2017,1272.215
+United States of America,Male,6-12 months,2017,187.564
+United States of America,Male,>12 months,2017,165.214
+United States of America,Female,<6 months,2017,986.548
+United States of America,Female,6-12 months,2017,137.769
+United States of America,Female,>12 months,2017,118.751
+United States of America,Male,<6 months,2016,1361.768
+United States of America,Male,6-12 months,2016,193.142
+United States of America,Male,>12 months,2016,253.241
+United States of America,Female,<6 months,2016,1115.532
+United States of America,Female,6-12 months,2016,149.896
+United States of America,Female,>12 months,2016,146.784
+United States of America,Male,<6 months,2015,1437.538
+United States of America,Male,6-12 months,2015,250.671
+United States of America,Male,>12 months,2015,283.522
+United States of America,Female,<6 months,2015,1178.885
+United States of America,Female,6-12 months,2015,192.296
+United States of America,Female,>12 months,2015,181.458
+United States of America,Male,<6 months,2014,1568.024
+United States of America,Male,6-12 months,2014,312.977
+United States of America,Male,>12 months,2014,400.964
+United States of America,Female,<6 months,2014,1306.037
+United States of America,Female,6-12 months,2014,225.168
+United States of America,Female,>12 months,2014,262.795
+United States of America,Male,<6 months,2013,1761.151
+United States of America,Male,6-12 months,2013,383.358
+United States of America,Male,>12 months,2013,521.429
+United States of America,Female,<6 months,2013,1392.91
+United States of America,Female,6-12 months,2013,291.058
+United States of America,Female,>12 months,2013,336.111
+United States of America,Male,<6 months,2012,1747.971
+United States of America,Male,6-12 months,2012,415.457
+United States of America,Male,>12 months,2012,594.366
+United States of America,Female,<6 months,2012,1450.036
+United States of America,Female,6-12 months,2012,314.062
+United States of America,Female,>12 months,2012,428.736
+United States of America,Male,<6 months,2011,1881.354
+United States of America,Male,6-12 months,2011,495.11
+United States of America,Male,>12 months,2011,700.856
+United States of America,Female,<6 months,2011,1456.54
+United States of America,Female,6-12 months,2011,372.068
+United States of America,Female,>12 months,2011,485.44
+United States of America,Male,<6 months,2010,2020.975
+United States of America,Male,6-12 months,2010,583.857
+United States of America,Male,>12 months,2010,760.359
+United States of America,Female,<6 months,2010,1538.753
+United States of America,Female,6-12 months,2010,383.739
+United States of America,Female,>12 months,2010,452.738
+South Africa,Male,<6 months,2024,280.88
+South Africa,Male,6-12 months,2024,167.4
+South Africa,Male,>12 months,2024,1217.379
+South Africa,Female,<6 months,2024,231.026
+South Africa,Female,6-12 months,2024,186.77
+South Africa,Female,>12 months,2024,1285.037
+South Africa,Male,<6 months,2023,283.23
+South Africa,Male,6-12 months,2023,158.13
+South Africa,Male,>12 months,2023,1195.264
+South Africa,Female,<6 months,2023,236.053
+South Africa,Female,6-12 months,2023,163.462
+South Africa,Female,>12 months,2023,1246.139
+South Africa,Male,<6 months,2022,262.403
+South Africa,Male,6-12 months,2022,157.913
+South Africa,Male,>12 months,2022,1255.709
+South Africa,Female,<6 months,2022,193.851
+South Africa,Female,6-12 months,2022,156.45
+South Africa,Female,>12 months,2022,1216.083
+South Africa,Male,<6 months,2021,240.675
+South Africa,Male,6-12 months,2021,162.447
+South Africa,Male,>12 months,2021,1214.941
+South Africa,Female,<6 months,2021,188.011
+South Africa,Female,6-12 months,2021,142.473
+South Africa,Female,>12 months,2021,1214.335
+South Africa,Male,<6 months,2020,241.017
+South Africa,Male,6-12 months,2020,188.559
+South Africa,Male,>12 months,2020,921.583
+South Africa,Female,<6 months,2020,173.61
+South Africa,Female,6-12 months,2020,155.245
+South Africa,Female,>12 months,2020,951.268
+South Africa,Male,<6 months,2019,314.664
+South Africa,Male,6-12 months,2019,205.268
+South Africa,Male,>12 months,2019,1002.299
+South Africa,Female,<6 months,2019,229.492
+South Africa,Female,6-12 months,2019,177.61
+South Africa,Female,>12 months,2019,1056.058
+South Africa,Male,<6 months,2018,294.732
+South Africa,Male,6-12 months,2018,209.981
+South Africa,Male,>12 months,2018,912.921
+South Africa,Female,<6 months,2018,229.058
+South Africa,Female,6-12 months,2018,171.893
+South Africa,Female,>12 months,2018,969.541
+South Africa,Male,<6 months,2017,315.608
+South Africa,Male,6-12 months,2017,200.437
+South Africa,Male,>12 months,2017,893.289
+South Africa,Female,<6 months,2017,269.172
+South Africa,Female,6-12 months,2017,200.775
+South Africa,Female,>12 months,2017,932.997
+South Africa,Male,<6 months,2016,331.756
+South Africa,Male,6-12 months,2016,215.365
+South Africa,Male,>12 months,2016,836.344
+South Africa,Female,<6 months,2016,255.301
+South Africa,Female,6-12 months,2016,182.491
+South Africa,Female,>12 months,2016,920.754
+South Africa,Male,<6 months,2015,334.676
+South Africa,Male,6-12 months,2015,195.604
+South Africa,Male,>12 months,2015,789.362
+South Africa,Female,<6 months,2015,249.417
+South Africa,Female,6-12 months,2015,186.152
+South Africa,Female,>12 months,2015,836.356
+South Africa,Male,<6 months,2014,291.257
+South Africa,Male,6-12 months,2014,192.53
+South Africa,Male,>12 months,2014,784.219
+South Africa,Female,<6 months,2014,223.071
+South Africa,Female,6-12 months,2014,173.065
+South Africa,Female,>12 months,2014,827.55
+South Africa,Male,<6 months,2013,278.598
+South Africa,Male,6-12 months,2013,205.029
+South Africa,Male,>12 months,2013,772.283
+South Africa,Female,<6 months,2013,217.726
+South Africa,Female,6-12 months,2013,180.73
+South Africa,Female,>12 months,2013,811.322
+South Africa,Male,<6 months,2012,256.068
+South Africa,Male,6-12 months,2012,182.638
+South Africa,Male,>12 months,2012,807.553
+South Africa,Female,<6 months,2012,207.108
+South Africa,Female,6-12 months,2012,180.397
+South Africa,Female,>12 months,2012,828.33
+South Africa,Male,<6 months,2011,237.843
+South Africa,Male,6-12 months,2011,184.556
+South Africa,Male,>12 months,2011,769.813
+South Africa,Female,<6 months,2011,185.475
+South Africa,Female,6-12 months,2011,187.616
+South Africa,Female,>12 months,2011,847.526
+South Africa,Male,<6 months,2010,271.322
+South Africa,Male,6-12 months,2010,221.003
+South Africa,Male,>12 months,2010,730.905
+South Africa,Female,<6 months,2010,205.377
+South Africa,Female,6-12 months,2010,183.685
+South Africa,Female,>12 months,2010,797.904

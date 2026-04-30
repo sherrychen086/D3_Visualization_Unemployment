@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Unemployment Crisis - Breaking News</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #0a0a0a;
+            color: white;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* 电视外框效果 */
+        .tv-frame {
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            border: 20px solid #333;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.8);
+            position: relative;
+        }
+
+        /* 新闻主容器 */
+        .news-container {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0d1b3e 0%, #1a2847 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 顶部新闻横幅 */
+        .news-header {
+            background: linear-gradient(90deg, #c41e3a 0%, #8b0000 100%);
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            position: relative;
+            z-index: 100;
+        }
+
+        .news-logo {
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .live-badge {
+            background: white;
+            color: #c41e3a;
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-weight: 900;
+            font-size: 18px;
+            animation: pulse-badge 2s infinite;
+            box-shadow: 0 0 20px rgba(255,255,255,0.5);
+        }
+
+        @keyframes pulse-badge {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+
+        .current-time {
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* 滚动新闻条 */
+        .news-ticker {
+            background: rgba(0,0,0,0.8);
+            color: #ffd700;
+            padding: 12px 0;
+            overflow: hidden;
+            border-top: 3px solid #ffd700;
+            border-bottom: 3px solid #ffd700;
+        }
+
+        .ticker-label {
+            background: #c41e3a;
+            color: white;
+            padding: 12px 25px;
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            z-index: 10;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .ticker-content {
+            display: flex;
+            animation: scroll-ticker 30s linear infinite;
+            padding-left: 150px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .ticker-item {
+            white-space: nowrap;
+            padding: 0 50px;
+            border-right: 2px solid #ffd700;
+        }
+
+        @keyframes scroll-ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* 主要内容区域 */
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            padding: 30px;
+            height: calc(100vh - 200px);
+        }
+
+        /* 主要新闻卡片 */
+        .main-news {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 30px;
+            border: 2px solid rgba(255,255,255,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .news-title {
+            font-size: 42px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #ff6b6b;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .news-subtitle {
+            font-size: 24px;
+            color: #a8d8ff;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .news-body {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #e0e0e0;
+            margin-bottom: 30px;
+        }
+
+        /* 统计数据卡片 */
+        .stats-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(196,30,58,0.3) 0%, rgba(139,0,0,0.3) 100%);
+            border-radius: 12px;
+            padding: 25px;
+            border: 2px solid rgba(196,30,58,0.5);
+            position: relative;
+            overflow: hidden;
+            animation: fade-in 0.5s ease;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: #ffd700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .stat-value {
+            font-size: 48px;
+            font-weight: 900;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .stat-change {
+            font-size: 18px;
+            color: #ff6b6b;
+            margin-top: 10px;
+        }
+
+        .stat-change.positive {
+            color: #51cf66;
+        }
+
+        /* 返回按钮 */
+        .back-button {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: rgba(79, 172, 254, 0.9);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .back-button:hover {
+            background: rgba(33, 150, 243, 1);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+        }
+
+        @keyframes fade-in {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 扫描线效果 */
+        .scanline {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                transparent 0%,
+                rgba(255, 255, 255, 0.02) 50%,
+                transparent 100%
+            );
+            animation: scan 8s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+    </style>
+</head>
+<body>
+    <button class="back-button" onclick="window.location.href='homepage.html'">← Back to Home</button>
+
+    <div class="tv-frame">
+        <div class="news-container">
+            <!-- 扫描线效果 -->
+            <div class="scanline"></div>
+
+            <!-- 新闻头部 -->
+            <div class="news-header">
+                <div class="news-logo">GLOBAL NEWS</div>
+                <div class="live-badge">● LIVE</div>
+                <div class="current-time" id="currentTime"></div>
+            </div>
+
+            <!-- 滚动新闻条 -->
+            <div class="news-ticker">
+                <span class="ticker-label">BREAKING</span>
+                <div class="ticker-content">
+                    <span class="ticker-item">📊 Youth unemployment hits record high</span>
+                    <span class="ticker-item">🤖 Will AI cause even higher unemployment?</span>
+                    <span class="ticker-item">💼 How should we deal with unemployment?</span>
+                    <span class="ticker-item">📊 Youth unemployment hits record high</span>
+                    <span class="ticker-item">🤖 Will AI cause even higher unemployment?</span>
+                    <span class="ticker-item">💼 How should we deal with unemployment?</span>
+                </div>
+            </div>
+
+            <!-- 主要内容 -->
+            <div class="main-content">
+                <!-- 主新闻 -->
+                <div class="main-news">
+                    <div>
+                        <div class="news-title">
+                            'It's so demoralising': UK graduates exasperated by high unemployment
+                        </div>
+                        <div class="news-subtitle">
+                            Many question value of their degrees and hard work when confronted with a brutally competitive jobs market.
+                        </div>
+                        <div class="news-body">
+                            It has been more than six months since Leah Savage, 24, started job hunting and despite applying for almost 100 jobs, she has had just two interviews in that time.
+                            <br><br>
+                            "It's so demoralising. All I do is wake up and apply for jobs. I reach out to different people and everyone says the same thing – they're not hiring at the moment," she said. "It's a real struggle. I am lucky to be able to live at my parents' house and I am on universal credit, but I can't do stuff like go out with my friends because I just can't afford to."
+                            <br><br>
+                            She has a first-class honours degree in marketing management and also did a one-year internship at Amazon during her studies, which she thought would give her a leg-up when applying for graduate roles.
+                            <br><br>
+                            But the competition for work is fierce and there are now extra challenges such as ensuring your CV makes it past the AI filters companies employ to whittle down hundreds of applicants.
+                        </div>
+                    </div>
+                    <div style="color: #888; font-size: 14px; font-style: italic;">
+                        Data Source: International Labour Organization (ILO) via World Bank | Coverage: 1991-2024
+                    </div>
+                </div>
+
+                <!-- 统计数据 -->
+                <div class="stats-container">
+                    <img src="news.png" alt="News Statistics" style="width: 100%; height: 100%; object-fit: contain; border-radius: 12px;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 更新时间
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                hour12: false 
+            });
+            const dateString = now.toLocaleDateString('en-US', { 
+                month: 'short', 
+                day: 'numeric',
+                year: 'numeric'
+            });
+            document.getElementById('currentTime').textContent = `${dateString} ${timeString}`;
+        }
+
+        updateTime();
+        setInterval(updateTime, 1000);
+
+        // 键盘导航
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                window.location.href = 'homepage.html';
+            }
+        });
+
+        // 页面加载动画
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '1';
+        });
+    </script>
+</body>
+</html>

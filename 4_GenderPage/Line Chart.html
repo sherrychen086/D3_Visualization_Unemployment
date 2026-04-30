@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Youth Unemployment Line Chart</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+
+</head>
+<body>
+    <select id="selectButton"></select>
+    <h2>Youth Labor Force Unemployment Rates (Ages 15-24)</h2>
+    <div id="lineChart"></div>
+
+    <select id="countrySelectButton"></select>
+    <h2>Distribution of Male and Female Youth Employment Across Industries</h2>
+    <div id="stackedBarChart"></div>
+
+    <h2>Youth Unemployment Duration Trend</h2>
+    <select id="countrySelectButton2"></select>
+    <select id="genderSelectButtonArea"></select>
+    <div id="stackedAreaChart"></div>
+    
+    <script src="lineChart.js"></script>
+    <script src="stackBarchart.js"></script>
+    <script src="stackedAreaChart.js"></script>
+    <script src="https://d3js.org/d3-scale-chromatic.v1.min.js"></script>
+
+</body>
+</html>

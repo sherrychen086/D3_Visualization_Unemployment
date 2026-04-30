@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conclusion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            padding: 40px;
+            max-width: 1400px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(30, 60, 114, 0.95);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        .back-button:hover {
+            background: rgba(42, 82, 152, 1);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+        }
+
+        h1 {
+            color: #1e3c72;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .content-wrapper {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        .image-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .conclusion-image {
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .insights-section {
+            flex: 1;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .insights-section h2 {
+            color: #1e3c72;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+            border-bottom: 3px solid #2a5298;
+            padding-bottom: 10px;
+        }
+
+        .insight-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .insight-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .insight-number {
+            display: inline-block;
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            font-weight: bold;
+            margin-right: 12px;
+            font-size: 0.9rem;
+        }
+
+        .insight-text {
+            display: inline;
+            color: #333;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .image-caption {
+            margin-top: 15px;
+            text-align: center;
+            color: #1e3c72;
+            font-size: 1.2rem;
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        @media (max-width: 1024px) {
+            .content-wrapper {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="back-button" onclick="goBack()">← Back to Home</button>
+    
+    <div class="container">
+        <h1>Key Insights & Conclusions</h1>
+        
+        <div class="content-wrapper">
+            <div class="image-container">
+                <div>
+                    <img src="../6_ConclusionPage/Conclusion.png" alt="Conclusion" class="conclusion-image">
+                    <p class="image-caption">The global employment situation is improving!</p>
+                </div>
+            </div>
+            
+            <div class="insights-section">
+                <h2>Key Findings</h2>
+                
+                <div class="insight-item">
+                    <span class="insight-number">1</span>
+                    <span class="insight-text">Through multi-dimensional analysis of global unemployment data from 1991 to 2024, we found that global unemployment rates exhibit cyclical fluctuations, reaching peaks during the 2008 financial crisis and the 2020 pandemic.</span>
+                </div>
+                
+                <div class="insight-item">
+                    <span class="insight-number">2</span>
+                    <span class="insight-text">Geographic distribution reveals that unemployment rates in developing countries are generally higher than in developed nations, though with significant internal variations.</span>
+                </div>
+                
+                <div class="insight-item">
+                    <span class="insight-number">3</span>
+                    <span class="insight-text">Education level shows a positive correlation with employment opportunities. Higher education significantly reduces unemployment risk.</span>
+                </div>
+                
+                <div class="insight-item">
+                    <span class="insight-number">4</span>
+                    <span class="insight-text">While the gender gap is narrowing, female unemployment rates remain higher than male rates in most regions.</span>
+                </div>
+                
+                <div class="insight-item">
+                    <span class="insight-number">5</span>
+                    <span class="insight-text">AI and automation are reshaping employment structures, with low-skill positions facing greater substitution risks.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goBack() {
+            window.location.href = 'homepage.html';
+        }
+
+        // 支持ESC键返回
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                goBack();
+            }
+        });
+
+        // 页面加载动画
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '1';
+        });
+    </script>
+</body>
+</html>

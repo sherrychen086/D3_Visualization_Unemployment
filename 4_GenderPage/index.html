@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unemployment by Gender</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="https://d3js.org/d3-scale-chromatic.v1.min.js"></script>
+
+  <style>
+    body {
+      background: linear-gradient(135deg,#bedcff, #e1beed);
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .hero {
+      padding: 4rem 2rem;
+      background: linear-gradient(135deg, #efd8f7, #d5e6fb);
+      border-radius: 8px;
+      margin-bottom: 4rem;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0,0,0,0.05);
+      border-radius: 40px;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: bold;
+      color: #1e78ff;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 750px;
+      margin: 1rem auto 0;
+    }
+
+    .section-alt {
+      background: linear-gradient(135deg,#d5e6fb, #efd8f7);;
+    }
+
+    .section-alt2 {
+      background: linear-gradient(135deg, #efd8f7, #d5e6fb);;
+    }
+
+
+    .section {
+      padding: 4rem 2rem;
+    }
+
+    .chart-title {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 2rem;
+    }
+
+    .insight-box,
+    .fact-box,
+    .analysis-box {
+      padding: 1rem;
+      border-radius: 5px;
+      margin-bottom: 1rem;
+    }
+
+    .insight-box {
+      background-color: #e9f5ff;
+      border-left: 5px solid #4c6fbad2;
+    }
+
+    .fact-box {
+      background-color: #fef7e0;
+      border-left: 5px solid #ffc107;
+    }
+
+    .data-explanation {
+        background-color: #f5f5f5;
+        border-left: 5px solid #6c757d;
+        padding: 1rem;
+        border-radius: 5px;
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+    }
+
+    .analysis-box {
+      background-color: #eafbe4;
+      border-left: 5px solid #28a745;
+    }
+
+    .stat-box {
+      border-radius: 8px;
+      padding: 1rem 0.5rem 0.5rem 0.5rem; 
+      margin: 0;
+    }
+
+    .female-box {
+      background-color: #efd8f7;
+    }
+
+    .male-box {
+      background-color: #d5e6fb;
+    }
+
+    .stat-label {
+      margin-bottom: 0.25rem;
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0;
+    }
+    .pink { color: #e83e8c; }
+    .blue { color: #0d6efd; }
+
+    footer {
+      background: linear-gradient(135deg,#d5e6fb, #efd8f7);
+      text-align: center;
+      padding: 3rem 1rem;
+      margin-top: 4rem;
+      border-top: 1px solid #dee2e6;
+      border-radius: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+    <section class="hero">
+    <h1 class="display-4 fw-bold">Unemployment</h1>
+    <h2 class="h4 text-secondary">Is Gender the Hidden Barrier?</h2>
+
+    <p>
+      Many believe that getting a job is all about education, skills, and effort.
+      But what if something like <span style="color:#0d6efd; font-weight:bold;">gen</span><span style="color:#e83e8c; font-weight:bold;">der</span> 
+      plays a much bigger role than we think? Around the world, young women consistently
+      face higher unempleoyment rates, or even longer job searches.
+      <br>"Is this just concidence, or is there a deeper issue at play?"
+    </p>
+  </section>
+
+<section class="section section-alt2">
+  <h2 class="chart-title text-center mb-4">Unemployment by Gender (1991–2023)</h2>
+
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="p-3">
+        <label for="selectButton" class="form-label fw-semibold">Select Gender:</label>
+        <select id="selectButton" class="form-select mb-3 w-100"></select>
+        <div id="lineChart" style="min-height: 350px;"></div>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class=" p-3">
+        <div class="row text-center mb-3">
+          <div class="col-6 stat-box female-box">
+            <h5 class="stat-label pink mb-1">Female  </h5>
+            <p class="stat-value">19%</p>
+          </div>
+          <div class="col-6 stat-box male-box">
+            <h5 class="stat-label blue mb-1">Male </h5>
+            <p class="stat-value">16.5%</p>
+          </div>
+        </div>
+
+        <div class="insight-box">
+          <strong class="d-block text-primary mb-1">📊 Insight</strong>
+          <p class="mb-0">
+            In 30+ years of workforce data, young women have <em>never</em> had lower unemployment than young men.
+            <br><strong>The gender gap is real — and it’s not going away.</strong>
+          </p>
+        </div>
+
+        <div class="fact-box">
+          <strong class="d-block text-warning mb-1">📌 Fact</strong>
+          <p class="mb-0">
+            In 2020, female  unemployment peaked at <strong>19%</strong>. For males, it was <strong>16.5%</strong> — the biggest gap on record.
+            <br>In recent years, young women's unemployment has increased while men's has continued to fall.
+          </p>
+        </div>
+
+        <div class="analysis-box">
+          <strong class="d-block text-success mb-1">💭 Summary</strong>
+          <p class="mb-0">
+            The persistent gap in female  unemployment isn’t just about job readiness — it reflects deeper barriers like limited access to stable roles, unequal sector representation, and social expectations that restrict participation.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <h2 class="chart-title text-center mb-2"> Economic Activity by Sector</h2>
+  <p class="text-center text-muted mb-4">
+    Where young people work isn't always about choice — some sectors are dominated by one gender more than the other. This influences not just employment patterns, but job access too.
+  </p>
+
+  <div class="row g-5">
+    <div class="col-lg-5">
+      <div class="p-3">
+        <div class="insight-box">
+          <strong class="d-block text-primary mb-1">📊 Insight</strong>
+          In many countries,  employment is highly gendered — with women concentrated in services, and men in agriculture or industry. This varies widely between countries.
+        </div>
+
+        <div class="fact-box">
+          <strong class="d-block text-warning mb-1">📌 Fact</strong>
+          In some regions, over <strong>60%</strong> of young women work in the <strong>services</strong> sector. In others, young men dominate in <strong>agriculture</strong> or <strong>industry</strong>, depending on national economic structures.
+        </div>
+
+        <div class="data-explanation">
+          <strong>📁 About the Data:</strong>
+          <ul class="mb-1 small">
+            <li><strong>Agriculture:</strong> Farming, fishing, forestry</li>
+            <li><strong>Industry:</strong> Manufacturing, construction, mining</li>
+            <li><strong>Services:</strong> Retail, education, health, hospitality</li>
+            <li><strong>Non-agriculture:</strong> Industry + Services</li>
+          </ul>
+          <p class="mb-0 small text-muted">
+            Categories follow ILO economic sector classification.
+          </p>
+        </div>
+
+        <div class="analysis-box">
+          <strong class="d-block text-success mb-1">💭 Summary</strong>
+          Sector differences help explain gender patterns in employment. Some fields are harder to access or slower to hire depending on gender and country, which can influence how long  remain unemployed.
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="p-3">
+        <label for="countrySelectButton" class="form-label fw-semibold">Select Country:</label>
+        <select id="countrySelectButton" class="form-select mb-3 w-100"></select>
+        <div id="stackedBarChart" style="min-height: 350px;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section section-alt2 py-5">
+  <h2 class="chart-title text-center mb-2">Not Just Jobless — Jobless for Longer</h2>
+  <p class="text-center text-muted mb-4">
+    Some  find work in months. Others remain unemployed for years. This varies by gender and country — and it’s often linked to what sectors they can access.
+  </p>
+
+  <div class="row g-4 justify-content-center">
+    <div class="col-md-5 col-lg-4">
+      <label for="countrySelectButton2" class="form-label fw-semibold">Select Country:</label>
+      <select id="countrySelectButton2" class="form-select mb-3 w-100"></select>
+    </div>
+    <div class="col-md-5 col-lg-4">
+      <label for="genderSelectButtonArea" class="form-label fw-semibold">Select Gender:</label>
+      <select id="genderSelectButtonArea" class="form-select mb-3 w-100"></select>
+    </div>
+  </div>
+
+<div class="row justify-content-center">
+  <div class="col-lg-8 col-md-10">
+      <div id="stackedAreaChart" class="w-100" style="min-height: 350px;"></div>
+    </div>
+  </div>
+
+  <div class="row mt-4">
+    <div class="col-md-4">
+      <div class="insight-box">
+        <strong class="d-block text-primary mb-1">📊 Insight</strong>
+         unemployment isn’t just about <em>whether</em> you find a job — it’s also <em>how long it takes</em>. In many countries, young women stay unemployed longer than men.
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="fact-box">
+        <strong class="d-block text-warning mb-1">📌 Fact</strong>
+        In several countries, over <strong>30%</strong> of unemployed young women are jobless for over <strong>12 months</strong>, compared to just <strong>12–18%</strong> of their male peers.
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="analysis-box">
+        <strong class="d-block text-success mb-1">💭 Summary</strong>
+        Gendered sector concentration and structural hiring barriers can delay women’s access to jobs — leading to longer unemployment durations, even when actively seeking work.
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="text-center py-4 mt-5 border-top">
+  <div class="container">
+    <p class="lead mb-3">
+       unemployment isn’t just a matter of skill or effort — it’s shaped by gender, industry access, and opportunity. 
+      The longer we overlook this, the longer the gap remains.
+    </p>
+    <p class="text-muted mb-4">
+      Understanding the problem is the first step toward fixing it.
+    </p>
+    <a href="index.html" class="btn btn-outline-secondary">← Back to Homepage</a>
+  </div>
+</footer>
+</div>
+
+<script src="lineChart.js"></script>
+<script src="stackBarchart.js"></script>
+<script src="stackedAreaChart.js"></script>
+
+</body>
+</html>

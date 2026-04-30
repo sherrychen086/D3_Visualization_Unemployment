@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Global Employment & Unemployment Dashboard</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        html {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("background.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 120px 40px 40px 40px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            color: #111;
+            margin: 0 0 10px 0;
+            font-weight: 600;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.1em;
+            color: #f0f0f0;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        p {
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            background: #fff;
+            padding: 15px 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin: 0 auto;
+            max-width: 1200px;
+            border: 1px solid #ddd;
+            position: fixed;
+            top: 20px;
+            left: 40px;
+            right: 40px;
+            z-index: 1000;
+        }
+
+        button {
+            background: #2a60c0;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            padding: 8px 18px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #204a96;
+        }
+
+        .slider-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1em;
+        }
+
+        #year-label {
+            font-weight: bold;
+            color: #2a60c0;
+        }
+
+        #year-slider {
+            width: 400px;
+        }
+
+        .dashboard {
+            display: grid;
+            gap: 30px;
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            grid-template-rows: auto auto auto;
+            transform: scale(0.9);
+            transform-origin: top center;
+        }
+
+        .story-part {
+            display: grid;
+            gap: 25px;
+            padding: 25px;
+            background: #ccc;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e0e0e0;
+        }
+
+        #part-1 {
+            grid-template-columns: 1fr 1.5fr 1.5fr;
+        }
+
+        #part-2 {
+            grid-template-columns: 1.8fr 1.2fr;
+        }
+
+        #part-3 {
+            grid-template-columns: 1.2fr 1.8fr;
+        }
+
+        .analysis-text {
+            padding-right: 20px;
+            border-right: 1px solid #eee;
+        }
+
+        #part-2 .analysis-text {
+            padding-left: 20px;
+            padding-right: 0;
+            border-right: 0;
+            border-left: 1px solid #eee;
+            grid-column: 2 / 3;
+            grid-row: 1 / 2;
+        }
+
+        #part-2 .chart-box {
+            grid-column: 1 / 2;
+            grid-row: 1 / 2;
+        }
+
+        .chart-box {
+            background: #fdfdfd;
+            border-radius: 8px;
+            padding: 15px;
+            border: 1px solid #eee;
+        }
+
+        svg {
+            width: 100%;
+            height: 450px;
+        }
+
+        .bar {
+            rx: 4px;
+            ry: 4px;
+            opacity: 0.8;
+        }
+
+        .bar:hover {
+            opacity: 1;
+        }
+
+        .bar.tracked {
+            stroke: #222;
+            stroke-width: 2px;
+            opacity: 1;
+        }
+
+        .axis .tick text {
+            font-size: 12px;
+            fill: #555;
+        }
+
+        .y-axis .tick text {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .bar-label {
+            font-size: 13px;
+            fill: #333;
+            text-anchor: start;
+        }
+
+        .year-label-bg {
+            fill: #f0f0f0;
+            font-size: 5em;
+            font-weight: bold;
+            text-anchor: end;
+        }
+
+        .dot {
+            opacity: 0.7;
+            stroke-width: 1px;
+            stroke: #fff;
+        }
+
+        .dot:hover {
+            opacity: 1;
+            stroke: #000;
+            stroke-width: 2px;
+        }
+
+        .dot.tracked {
+            opacity: 1;
+            stroke: #222;
+            stroke-width: 2.5px;
+            r: 7px;
+        }
+
+        .line {
+            fill: none;
+            stroke-width: 3px;
+            opacity: 0.8;
+        }
+
+        .employment-line {
+            stroke: #1f77b4;
+        }
+
+        .unemployment-line {
+            stroke: #d62728;
+        }
+
+        .y-axis-left .tick text {
+            fill: #1f77b4;
+        }
+
+        .y-axis-right .tick text {
+            fill: #d62728;
+        }
+
+        .tooltip-line {
+            stroke: #888;
+            stroke-dasharray: 2 2;
+        }
+
+        .tooltip-text {
+            font-size: 13px;
+        }
+
+        .annotation-line {
+            stroke: #aaa;
+            stroke-width: 1px;
+            stroke-dasharray: 3 3;
+            opacity: 0.7;
+        }
+
+        .event-marker {
+            fill: #d62728;
+            stroke: #fff;
+            stroke-width: 1.5px;
+            r: 5px;
+            cursor: pointer;
+            transition: r 0.2s, fill 0.2s;
+        }
+
+        .event-marker:hover {
+            r: 8px;
+            fill: #ff5050;
+        }
+
+        #event-tooltip {
+            position: absolute;
+            opacity: 0;
+            background: #fff;
+            border: 1px solid #ccc;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border-radius: 6px;
+            padding: 10px 15px;
+            pointer-events: none;
+            transition: opacity 0.2s;
+            max-width: 200px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        #event-tooltip h4 {
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            margin: 0 0 5px 0;
+            color: #d62728;
+        }
+
+        #event-tooltip p {
+            margin: 0;
+            font-size: 14px;
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Witness Change: Global Labor Market Report 1991–2024</h1>
+    <p class="subtitle">A dynamic data story of growth, crisis, and recovery</p>
+
+    <div class="controls">
+        <button id="play-pause">Play</button>
+        <div>
+            <label>Track Country:</label>
+            <select id="country-tracker">
+                <option value="none">-- Off --</option>
+            </select>
+        </div>
+        <div class="slider-group">
+            <label>Year:</label>
+            <span id="year-label">1991</span>
+            <input type="range" id="year-slider" min="1991" max="2024" step="1" value="1991" />
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <section class="story-part" id="part-1">
+            <div class="analysis-text">
+                <h3>Chapter 1: Competition at the Top</h3>
+                <p>The two charts on the right show the dynamic Top 12 rankings of <strong>Employment Rate</strong> and
+                    <strong>Unemployment Rate</strong>, respectively.
+                </p>
+                <p>Click "Play" to observe:</p>
+                <ul>
+                    <li><strong>Shifts in Rankings:</strong> Notice how countries move up and down the rankings over
+                        time,
+                        reflecting changes in their labor markets.</li>
+                    <li><strong>Tracked country:</strong> Use the "Track Country" dropdown at the top to highlight a
+                        country of interest</li>
+                </ul>
+                <p>Although national employment and unemployment situations vary significantly over time,
+                    the world's highest employment rates appear to have remained relatively stable. </p>
+            </div>
+            <div class="chart-box">
+                <h2>Employment Rate (Top 12)</h2>
+                <svg id="chart-employment"></svg>
+            </div>
+            <div class="chart-box">
+                <h2>Unemployment Rate (Top 12)</h2>
+                <svg id="chart-unemployment"></svg>
+            </div>
+        </section>
+
+        <section class="story-part" id="part-2">
+            <div class="analysis-text">
+                <h3>Chapter 2: Global Quadrants</h3>
+                <p>This scatter plot provides a snapshot for the selected year. Each dot represents a country positioned
+                    by its <strong>employment rate</strong> (X) and <strong>unemployment rate</strong> (Y).</p>
+                <ul>
+                    <li><strong>Bottom-right (Ideal):</strong> High employment, low unemployment.</li>
+                    <li><strong>Top-left (At-risk):</strong> Low employment, high unemployment.</li>
+                </ul>
+                <p>Observing the trends in the charts, it can be seen that although employment and unemployment
+                    situations in each country may change dramatically over time, <strong>the overall trend of the
+                        global
+                        point cloud remains largely consistent.</strong></p>
+            </div>
+            <div class="chart-box">
+                <h2>Employment vs. Unemployment Rate</h2>
+                <svg id="chart-global"></svg>
+            </div>
+        </section>
+
+        <section class="story-part" id="part-3">
+            <div class="analysis-text">
+                <h3>Chapter 3: Pulse of History</h3>
+                <p>Based on this global employment chart from 1993 to 2024, the following conclusions can be drawn:</p>
+                <ul>
+                    <li><strong>Core Relationship:</strong> The employment rate (blue line/left axis) and the
+                        unemployment rate (red line/right axis) show a clear inverse relationship.</li>
+
+                    <li><strong>Long-Term Trend:</strong> Over the past 30 years, the global unemployment rate (red
+                        line) has generally shown a slow downward trend.</li>
+
+                    <li><strong>The 2020 Shock:</strong> The COVID-19 pandemic caused the most severe shock. The
+                        employment rate plummeted (to approx. 54.2%), while the unemployment rate soared (to approx.
+                        6.5%).</li>
+
+                    <li><strong>Strong Recovery:</strong> Following the 2020 shock, the market recovered extremely
+                        quickly, with employment rebounding to a new high (nearly 56.8%) and unemployment falling to a
+                        new low (approx. 5.2%).</li>
+
+                    <li><strong>Other Events:</strong> The 2008 financial crisis is also visible, but its fluctuations
+                        were far smaller than those of 2020.</li>
+                </ul>
+                <p><strong>Hover over the red dots</strong> on the chart to see the specific events that match these
+                    trends.</p>
+            </div>
+            <div class="chart-box">
+                <h2>Global Trend & Major Events</h2>
+                <svg id="chart-trend-annotated"></svg>
+            </div>
+        </section>
+
+    </div>
+
+    <div id="event-tooltip">
+        <h4>Event Year</h4>
+        <p>Event Description</p>
+    </div>
+
+
+    <script>
+        const employmentCsv = "/data/employment_population/employment_population.csv";
+        const unemploymentCsv = "/data/unemployment_labormarket/unemployment_labormarket.csv";
+        const topN = 12, duration = 350, interval = 500;
+
+        let years = [], currentYear, isPlaying = false, timer, tracked = null;
+        const color = d3.scaleOrdinal(d3.schemeTableau10);
+        const slider = d3.select("#year-slider");
+        const playBtn = d3.select("#play-pause");
+        const yearText = d3.select("#year-label");
+
+        const eventsData = [
+            { year: 1997, label: "Asian Financial Crisis" },
+            { year: 2000, label: "Dot-com Bubble Burst" },
+            { year: 2008, label: "Global Financial Crisis" },
+            { year: 2020, label: "COVID-19 Pandemic" }
+        ];
+
+        const eventTooltip = d3.select("#event-tooltip");
+
+
+        function createBarChart(svg, dataMap, year) {
+            const box = svg.node().parentNode;
+
+            const margin = { top: 20, right: 60, bottom: 20, left: 180 };
+            const height = svg.node().clientHeight - margin.top - margin.bottom;
+            const width = box.clientWidth - margin.left - margin.right;
+
+            const g = svg.attr("viewBox", `0 0 ${box.clientWidth} ${svg.node().clientHeight}`)
+                .append("g").attr("transform", `translate(${margin.left},${margin.top})`);
+
+            const x = d3.scaleLinear().range([0, width]);
+            const y = d3.scaleBand().range([0, height]).padding(0.1);
+            const xAxis = g.append("g").attr("class", "axis x-axis");
+            const yAxis = g.append("g").attr("class", "axis y-axis");
+            const yearBg = g.append("text").attr("class", "year-label-bg")
+                .attr("x", width).attr("y", height).text(year);
+
+            function update(year) {
+                let data = (dataMap.get(year) || []).sort((a, b) => b.value - a.value);
+                let list = data.slice(0, topN);
+                const trackedData = tracked ? data.find(d => d.country === tracked) : null;
+                if (trackedData && !list.some(d => d.country === tracked)) list.push(trackedData);
+
+                x.domain([0, d3.max(list, d => d.value) * 1.1]);
+                y.domain(list.map(d => d.country));
+
+                const t = svg.transition().duration(duration);
+                xAxis.transition(t).call(d3.axisTop(x).ticks(5));
+                yAxis.transition(t).call(d3.axisLeft(y).tickSize(0));
+
+                const bars = g.selectAll(".bar").data(list, d => d.country);
+                bars.exit().transition(t).attr("width", 0).remove();
+                const barsEnter = bars.enter().append("rect").attr("class", "bar")
+                    .attr("y", d => y(d.country)).attr("height", y.bandwidth()).attr("width", 0);
+                bars.merge(barsEnter)
+                    .attr("fill", d => color(d.country))
+                    .attr("class", d => d.country === tracked ? "bar tracked" : "bar")
+                    .transition(t).attr("width", d => x(d.value)).attr("y", d => y(d.country));
+
+                const labels = g.selectAll(".bar-label").data(list, d => d.country);
+                labels.exit().remove();
+                const labelEnter = labels.enter().append("text").attr("class", "bar-label")
+                    .attr("y", d => y(d.country) + y.bandwidth() / 2);
+                labels.merge(labelEnter)
+                    .text(d => d.value.toFixed(1) + "%")
+                    .transition(t)
+                    .attr("x", d => x(d.value) + 5)
+                    .attr("y", d => y(d.country) + y.bandwidth() / 2);
+                yearBg.text(year);
+            }
+            return { update };
+        }
+
+        function createScatterPlot(svg, allData) {
+            const box = svg.node().parentNode;
+            const margin = { top: 30, right: 60, bottom: 40, left: 60 };
+            const height = svg.node().clientHeight - margin.top - margin.bottom;
+            const width = box.clientWidth - margin.left - margin.right;
+
+            const g = svg.attr("viewBox", `0 0 ${box.clientWidth} ${svg.node().clientHeight}`)
+                .append("g").attr("transform", `translate(${margin.left},${margin.top})`);
+
+            const x = d3.scaleLinear()
+                .domain(d3.extent(allData, d => d.emp)).nice()
+                .range([0, width]);
+            const y = d3.scaleLinear()
+                .domain(d3.extent(allData, d => d.unemp)).nice()
+                .range([height, 0]);
+
+            g.append("g").attr("class", "axis")
+                .attr("transform", `translate(0,${height})`)
+                .call(d3.axisBottom(x))
+                .append("text")
+                .attr("x", width / 2).attr("y", 35).attr("fill", "#000")
+                .style("font-size", "14px").text("Employment Rate (%)");
+
+            g.append("g").attr("class", "axis")
+                .call(d3.axisLeft(y))
+                .append("text")
+                .attr("transform", "rotate(-90)")
+                .attr("x", -height / 2).attr("y", -45).attr("fill", "#000")
+                .style("text-anchor", "middle").style("font-size", "14px")
+                .text("Unemployment Rate (%)");
+
+            const yearBg = g.append("text").attr("class", "year-label-bg")
+                .attr("x", width).attr("y", height).text(currentYear);
+
+            const tooltip = d3.select("body").append("div")
+                .attr("class", "tooltip")
+                .style("position", "absolute").style("opacity", 0)
+                .style("background", "#fff").style("border", "1px solid #ccc")
+                .style("padding", "5px 10px").style("border-radius", "4px")
+                .style("pointer-events", "none");
+
+            function update(year, dataMap) {
+                const yearData = dataMap.get(year) || [];
+                const t = svg.transition().duration(duration);
+
+                const dots = g.selectAll(".dot")
+                    .data(yearData, d => d.country);
+
+                dots.exit().transition(t).attr("r", 0).remove();
+
+                const dotsEnter = dots.enter().append("circle")
+                    .attr("class", "dot")
+                    .attr("fill", d => color(d.country))
+                    .attr("r", 0)
+                    .attr("cx", d => x(d.emp))
+                    .attr("cy", d => y(d.unemp))
+                    .on("mouseover", (event, d) => {
+                        tooltip.transition().style("opacity", 0.9);
+                        tooltip.html(`
+                            <strong>${d.country}</strong><br/>
+                            Emp: ${d.emp.toFixed(1)}%<br/>
+                            Unemp: ${d.unemp.toFixed(1)}%
+                        `)
+                            .style("left", (event.pageX + 10) + "px")
+                            .style("top", (event.pageY - 28) + "px");
+                    })
+                    .on("mouseout", () => {
+                        tooltip.transition().style("opacity", 0);
+                    });
+
+                dots.merge(dotsEnter)
+                    .attr("class", d => d.country === tracked ? "dot tracked" : "dot")
+                    .transition(t)
+                    .attr("r", d => d.country === tracked ? 7 : 5)
+                    .attr("cx", d => x(d.emp))
+                    .attr("cy", d => y(d.unemp));
+
+                yearBg.text(year);
+            }
+            return { update };
+        }
+
+        function createTrendChartAnnotated(svg, data, events) {
+            const box = svg.node().parentNode;
+            const margin = { top: 30, right: 60, bottom: 40, left: 60 };
+            const height = svg.node().clientHeight - margin.top - margin.bottom;
+            const width = box.clientWidth - margin.left - margin.right;
+
+            const g = svg.attr("viewBox", `0 0 ${box.clientWidth} ${svg.node().clientHeight}`)
+                .append("g").attr("transform", `translate(${margin.left},${margin.top})`);
+
+            const x = d3.scaleLinear().domain(d3.extent(data, d => d.year)).range([0, width]);
+            const yL = d3.scaleLinear().domain(d3.extent(data, d => d.employment)).nice().range([height, 0]);
+            const yR = d3.scaleLinear().domain([0, d3.max(data, d => d.unemployment) * 1.1]).range([height, 0]);
+
+            g.append("g").attr("class", "axis").attr("transform", `translate(0,${height})`)
+                .call(d3.axisBottom(x).tickFormat(d3.format("d")));
+            g.append("g").attr("class", "axis y-axis-left").call(d3.axisLeft(yL));
+            g.append("g").attr("class", "axis y-axis-right").attr("transform", `translate(${width},0)`)
+                .call(d3.axisRight(yR));
+
+            g.append("path").datum(data).attr("class", "line employment-line")
+                .attr("d", d3.line().x(d => x(d.year)).y(d => yL(d.employment)));
+            g.append("path").datum(data).attr("class", "line unemployment-line")
+                .attr("d", d3.line().x(d => x(d.year)).y(d => yR(d.unemployment)));
+
+
+            const legend = g.append("g")
+                .attr("class", "chart-legend")
+                .attr("transform", `translate(10, -25)`);
+
+            legend.append("rect")
+                .attr("x", 0)
+                .attr("y", 0)
+                .attr("width", 12)
+                .attr("height", 12)
+                .style("fill", "#1f77b4");
+
+            legend.append("text")
+                .attr("x", 16)
+                .attr("y", 10)
+                .text("Employment Rate (Left Axis)")
+                .style("font-size", "13px")
+                .style("fill", "#1f77b4");
+
+            legend.append("rect")
+                .attr("x", 0)
+                .attr("y", 20)
+                .attr("width", 12)
+                .attr("height", 12)
+                .style("fill", "#d62728");
+
+            legend.append("text")
+                .attr("x", 16)
+                .attr("y", 30)
+                .text("Unemployment Rate (Right Axis)")
+                .style("font-size", "13px")
+                .style("fill", "#d62728");
+
+
+            const bisect = d3.bisector(d => d.year).left;
+            const tooltip = g.append("g").style("opacity", 0);
+            tooltip.append("line")
+                .attr("class", "tooltip-line")
+                .attr("y1", 0).attr("y2", height);
+            const tooltipTextYear = tooltip.append("text").attr("class", "tooltip-text").attr("x", 5).attr("y", 15);
+            const tooltipTextEmp = tooltip.append("text").attr("class", "tooltip-text").attr("x", 5).attr("y", 32).attr("fill", "#007aff");
+            const tooltipTextUnemp = tooltip.append("text").attr("class", "tooltip-text").attr("x", 5).attr("y", 49).attr("fill", "#ff3b30");
+
+            g.append("rect")
+                .attr("width", width).attr("height", height)
+                .attr("fill", "transparent")
+                .on("mousemove", function (event) {
+                    const xPos = d3.pointer(event, this)[0];
+                    const yearHovered = x.invert(xPos);
+                    const i = bisect(data, yearHovered, 1);
+                    const d0 = data[i - 1], d1 = data[i];
+                    if (!d0 || !d1) return;
+                    const d = (yearHovered - d0.year > d1.year - yearHovered) ? d1 : d0;
+
+                    tooltip.style("opacity", 1)
+                        .attr("transform", `translate(${x(d.year)},0)`);
+                    tooltipTextYear.text(`Year: ${d.year}`);
+                    tooltipTextEmp.text(`Emp: ${d.employment.toFixed(2)}%`);
+                    tooltipTextUnemp.text(`Unemp: ${d.unemployment.toFixed(2)}%`);
+                })
+                .on("mouseleave", () => tooltip.style("opacity", 0));
+
+
+            const annotations = g.append("g").attr("class", "annotations");
+
+            annotations.selectAll("line")
+                .data(events)
+                .join("line")
+                .attr("class", "annotation-line")
+                .attr("x1", d => x(d.year))
+                .attr("x2", d => x(d.year))
+                .attr("y1", 0)
+                .attr("y2", height);
+
+            annotations.selectAll(".event-marker")
+                .data(events)
+                .join("circle")
+                .attr("class", "event-marker")
+                .attr("cx", d => x(d.year))
+                .attr("cy", d => {
+                    const trendData = data.find(item => item.year === d.year);
+                    return trendData ? yR(trendData.unemployment) : 0;
+                })
+                .on("mouseover", (event, d) => {
+                    eventTooltip.transition().style("opacity", 1);
+                    eventTooltip.select("h4").text(d.year);
+                    eventTooltip.select("p").text(d.label);
+                    eventTooltip.style("left", (event.pageX + 15) + "px")
+                        .style("top", (event.pageY - 15) + "px");
+                })
+                .on("mouseout", () => {
+                    eventTooltip.transition().style("opacity", 0);
+                });
+
+
+            const indicator = g.append("g").style("opacity", 0);
+            indicator.append("line").attr("y1", 0).attr("y2", height).attr("stroke", "#333").attr("stroke-dasharray", "4 2");
+            const empDot = indicator.append("circle").attr("r", 5).attr("fill", "#007aff");
+            const unempDot = indicator.append("circle").attr("r", 5).attr("fill", "#ff3b30");
+            const label = indicator.append("text").attr("y", -10).attr("text-anchor", "middle");
+
+            return {
+                update(year) {
+                    const d = data.find(v => v.year === year);
+                    if (!d) return;
+                    indicator.transition().duration(duration / 2).style("opacity", 1)
+                        .attr("transform", `translate(${x(year)},0)`);
+                    empDot.attr("cy", yL(d.employment));
+                    unempDot.attr("cy", yR(d.unemployment));
+                    label.text(year);
+                }
+            };
+        }
+
+
+        function processData(raw) {
+            const meta = ["Country Name", "Country Code", "Indicator Name", "Indicator"];
+            const years = raw.columns.filter(c => !meta.includes(c));
+            const data = [];
+            raw.forEach(r => {
+                years.forEach(y => {
+                    const v = +r[y];
+                    if (!isNaN(v)) data.push({ country: r["Country Name"], year: +y, value: v });
+                });
+            });
+            return d3.group(data, d => d.year);
+        }
+
+        Promise.all([d3.csv(employmentCsv), d3.csv(unemploymentCsv)]).then(([emp, unemp]) => {
+            const empMap = processData(emp), unempMap = processData(unemp);
+            years = Array.from(empMap.keys()).filter(y => unempMap.has(y)).sort();
+            currentYear = years[0];
+            const allCountries = Array.from(new Set([
+                ...emp.map(d => d["Country Name"]), ...unemp.map(d => d["Country Name"])
+            ])).filter(Boolean).sort();
+
+            const scatterData = new Map();
+            const allScatterPoints = [];
+            years.forEach(year => {
+                const yearEmp = new Map((empMap.get(year) || []).map(d => [d.country, d.value]));
+                const yearUnemp = new Map((unempMap.get(year) || []).map(d => [d.country, d.value]));
+                const yearData = [];
+                allCountries.forEach(country => {
+                    const empVal = yearEmp.get(country);
+                    const unempVal = yearUnemp.get(country);
+                    if (empVal !== undefined && unempVal !== undefined) {
+                        const d = { country: country, emp: empVal, unemp: unempVal };
+                        yearData.push(d);
+                        allScatterPoints.push(d);
+                    }
+                });
+                scatterData.set(year, yearData);
+            });
+
+            const globalTrendData = years.map(y => ({
+                year: y,
+                employment: d3.median(empMap.get(y), d => d.value),
+                unemployment: d3.median(unempMap.get(y), d => d.value)
+            })).filter(d => d.employment && d.unemployment);
+
+            const tracker = d3.select("#country-tracker");
+            tracker.selectAll("option.country")
+                .data(allCountries)
+                .join("option")
+                .attr("class", "country")
+                .attr("value", d => d)
+                .text(d => d);
+            tracker.on("change", function () {
+                tracked = this.value === "none" ? null : this.value;
+                updateAll(currentYear);
+            });
+
+            const chartEmp = createBarChart(d3.select("#chart-employment"), empMap, currentYear);
+            const chartUnemp = createBarChart(d3.select("#chart-unemployment"), unempMap, currentYear);
+            const chartScatter = createScatterPlot(d3.select("#chart-global"), allScatterPoints);
+
+            const chartTrend = createTrendChartAnnotated(d3.select("#chart-trend-annotated"), globalTrendData, eventsData);
+
+            function updateAll(y) {
+                chartEmp.update(y);
+                chartUnemp.update(y);
+                chartScatter.update(y, scatterData);
+                chartTrend.update(y);
+            }
+
+            slider.attr("min", years[0]).attr("max", years.at(-1)).on("input", e => {
+                stop(); currentYear = +e.target.value; yearText.text(currentYear); updateAll(currentYear);
+            });
+            playBtn.on("click", () => isPlaying ? stop() : play());
+            function play() {
+                isPlaying = true;
+                playBtn.text("Pause");
+                if (currentYear >= years.at(-1)) currentYear = years[0];
+                timer = d3.interval(() => {
+                    yearText.text(currentYear);
+                    slider.property("value", currentYear);
+                    updateAll(currentYear);
+                    currentYear++;
+                    if (currentYear > years.at(-1)) stop();
+                }, interval);
+            }
+            function stop() {
+                if (timer) timer.stop();
+                isPlaying = false;
+                playBtn.text("Play");
+            }
+
+            updateAll(currentYear);
+        }).catch(err => {
+            console.error("Data load error:", err);
+            d3.select("body").append("h2").style("color", "red").text("Error: Failed to load data.");
+        });
+    </script>
+</body>
+
+</html>

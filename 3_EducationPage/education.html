@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Education Level and Unemployment Rate Visualization</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #003f7f 0%, #0066cc 100%);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            margin-top: 0.5rem;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .controls-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            border: 1px solid #e3e6ea;
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .control-group label {
+            font-weight: 600;
+            color: #003f7f;
+            margin-right: 0.5rem;
+        }
+
+        select {
+            padding: 0.6rem 1rem;
+            border: 2px solid #e3e6ea;
+            border-radius: 8px;
+            background: white;
+            font-size: 1rem;
+            min-width: 200px;
+            transition: border-color 0.3s ease;
+            color: #333;
+            cursor: pointer;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            border: 1px solid #e3e6ea;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #003f7f;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #ff6b35;
+            padding-bottom: 0.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+            border: 1px solid #e3e6ea;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #003f7f, #ff6b35);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #003f7f;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .overview-chart {
+            width: 100%;
+            height: 450px;
+            background: white;
+            border-radius: 8px;
+            overflow: visible;
+            position: relative;
+            padding: 1rem;
+        }
+
+        .overview-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-align: center;
+            color: #003f7f;
+        }
+
+        .country-chart-container {
+            width: 100%;
+            height: 600px;
+            background: white;
+            border-radius: 8px;
+            overflow: visible;
+            position: relative;
+            margin-top: 1rem;
+        }
+
+        .axis {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .axis-label {
+            font-size: 16px;
+            fill: #666;
+            font-weight: 500;
+        }
+
+        .grid-line {
+            stroke: #e3e6ea;
+            stroke-width: 1;
+            stroke-dasharray: 3,3;
+        }
+
+        .line {
+            fill: none;
+            stroke-width: 3;
+            transition: stroke-width 0.3s ease;
+        }
+
+        .line:hover {
+            stroke-width: 4;
+        }
+
+        .line.basic {
+            stroke: #e74c3c;
+        }
+
+        .line.intermediate {
+            stroke: #f39c12;
+        }
+
+        .line.advanced {
+            stroke: #2980b9;
+        }
+
+        .dot {
+            r: 4;
+            cursor: pointer;
+            fill: white;
+            stroke-width: 2;
+            transition: all 0.3s ease;
+        }
+
+        .dot:hover {
+            r: 6;
+            stroke-width: 3;
+        }
+
+        .dot.basic {
+            stroke: #e74c3c;
+        }
+
+        .dot.intermediate {
+            stroke: #f39c12;
+        }
+
+        .dot.advanced {
+            stroke: #2980b9;
+        }
+
+        .tooltip {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 14px;
+            pointer-events: none;
+            z-index: 1000;
+            max-width: 200px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .legend {
+            font-size: 15px;
+        }
+
+        .legend-item {
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .legend-item:hover {
+            opacity: 0.7;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #countryInfo {
+            background: linear-gradient(135deg, #f0f7ff 0%, #e6f3ff 100%);
+            border: 1px solid #cce7ff;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        #countryName {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #003f7f;
+            margin-bottom: 0.5rem;
+        }
+
+        .country-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #003f7f;
+            margin-bottom: 10px;
+        }
+
+        .data-summary {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .main-content {
+                padding: 1rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 1rem;
+            }
+            
+            .control-group {
+                justify-content: center;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .overview-chart {
+                height: 400px;
+            }
+            
+            .country-chart-container {
+                height: 500px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <h1>Global Education Level and Unemployment Rate Visualization</h1>
+                <div class="subtitle">Interactive analysis of education and employment trends worldwide</div>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="controls-card">
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="viewMode">View Mode:</label>
+                        <select id="viewMode">
+                            <option value="overview">Global Overview</option>
+                            <option value="country">Country Details</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="countrySelect" id="countryLabel" style="display: none;">Select Country:</label>
+                        <select id="countrySelect" style="display: none;">
+                            <option value="">Please select a country...</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="country-info" id="countryInfo" style="display: none;">
+                <div class="country-name" id="countryName"></div>
+                <div class="data-summary" id="dataSummary"></div>
+            </div>
+            
+            <!-- Global Overview Section -->
+            <div id="overviewSection" class="content-card">
+                <div class="section-title">Global Overview</div>
+                <div class="stats-grid" id="globalStats"></div>
+                
+                <div class="overview-chart">
+                    <div class="overview-title">Global Average Unemployment Rate Trends by Education Level</div>
+                    <svg id="trendChart" width="100%" height="350"></svg>
+                </div>
+            </div>
+
+            <!-- Country Details Section -->
+            <div id="countrySection" class="content-card hidden">
+                <div class="section-title">Country Details</div>
+                <div class="country-chart-container">
+                    <svg id="countryChart" width="100%" height="550"></svg>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tooltip" id="tooltip"></div>
+    </div>
+
+    <script>
+        // Global variables
+        let globalData = {};
+        let currentCountry = null;
+        let currentView = 'overview';
+        
+        // Country details chart variables
+        let countryChart = {
+            svg: null,
+            g: null,
+            xScale: null,
+            yScale: null,
+            xAxis: null,
+            yAxis: null,
+            line: null,
+            margin: {top: 40, right: 80, bottom: 80, left: 80}
+        };
+
+        // Initialize country details chart
+        function initCountryChart() {
+            const container = d3.select("#countrySection .country-chart-container");
+            if (container.empty()) return;
+            
+            const containerWidth = container.node().getBoundingClientRect().width;
+            const containerHeight = container.node().getBoundingClientRect().height;
+            const width = containerWidth - countryChart.margin.left - countryChart.margin.right;
+            const height = containerHeight - countryChart.margin.top - countryChart.margin.bottom;
+
+            // Clear previous chart
+            d3.select("#countryChart").selectAll("*").remove();
+
+            // Create SVG and main group
+            countryChart.svg = d3.select("#countryChart")
+                .attr("width", containerWidth)
+                .attr("height", containerHeight);
+                
+            countryChart.g = countryChart.svg.append("g")
+                .attr("transform", `translate(${countryChart.margin.left},${countryChart.margin.top})`);
+
+            // Scales
+            countryChart.xScale = d3.scaleLinear().range([0, width]);
+            countryChart.yScale = d3.scaleLinear().range([height, 0]);
+
+            // Line generator
+            countryChart.line = d3.line()
+                .x(d => countryChart.xScale(d.year))
+                .y(d => countryChart.yScale(d.rate))
+                .curve(d3.curveMonotoneX);
+
+            // Axes
+            countryChart.xAxis = countryChart.g.append("g")
+                .attr("class", "axis")
+                .attr("transform", `translate(0,${height})`);
+                
+            countryChart.yAxis = countryChart.g.append("g")
+                .attr("class", "axis");
+
+            // Add axis labels
+            countryChart.g.append("text")
+                .attr("class", "axis-label")
+                .attr("transform", "rotate(-90)")
+                .attr("y", 0 - countryChart.margin.left)
+                .attr("x", 0 - (height / 2))
+                .attr("dy", "1em")
+                .style("text-anchor", "middle")
+                .text("Unemployment Rate (%)");
+
+            countryChart.g.append("text")
+                .attr("class", "axis-label")
+                .attr("transform", `translate(${width / 2}, ${height + countryChart.margin.bottom - 20})`)
+                .style("text-anchor", "middle")
+                .text("Year");
+
+            // Add legend
+            const legend = countryChart.g.append("g")
+                .attr("class", "legend")
+                .attr("transform", `translate(${width - 160}, -10)`);
+
+            const legendData = [
+                {name: "Basic Education", class: "basic", color: "#e74c3c"},
+                {name: "Intermediate Education", class: "intermediate", color: "#f39c12"},
+                {name: "Advanced Education", class: "advanced", color: "#2980b9"}
+            ];
+
+            legend.selectAll(".legend-item")
+                .data(legendData)
+                .enter().append("g")
+                .attr("class", "legend-item")
+                .attr("transform", (d, i) => `translate(0, ${i * 25})`)
+                .each(function(d) {
+                    const item = d3.select(this);
+                    item.append("line")
+                        .attr("x1", 0)
+                        .attr("x2", 18)
+                        .attr("y1", 0)
+                        .attr("y2", 0)
+                        .style("stroke", d.color)
+                        .style("stroke-width", 3);
+                    item.append("text")
+                        .attr("x", 25)
+                        .attr("y", 0)
+                        .attr("dy", "0.35em")
+                        .style("font-size", "15px")
+                        .text(d.name);
+                });
+        }
+
+        // View switching
+        function switchView(viewMode) {
+            currentView = viewMode;
+            const overviewSection = d3.select("#overviewSection");
+            const countrySection = d3.select("#countrySection");
+            const countrySelect = d3.select("#countrySelect");
+            const countryLabel = d3.select("#countryLabel");
+            const countryInfo = d3.select("#countryInfo");
+            
+            if (viewMode === 'overview') {
+                overviewSection.classed("hidden", false);
+                countrySection.classed("hidden", true);
+                countrySelect.style("display", "none");
+                countryLabel.style("display", "none");
+                countryInfo.style("display", "none");
+                showGlobalOverview();
+            } else {
+                overviewSection.classed("hidden", true);
+                countrySection.classed("hidden", false);
+                countrySelect.style("display", "inline-block");
+                countryLabel.style("display", "inline");
+                
+                // Initialize country details chart
+                setTimeout(() => {
+                    initCountryChart();
+                    
+                    // If no country is currently selected, default to USA
+                    if (!currentCountry) {
+                        const defaultCountry = "United States";
+                        if (globalData[defaultCountry]) {
+                            // Set dropdown selector value
+                            countrySelect.property("value", defaultCountry);
+                            // Update chart
+                            updateChart(defaultCountry);
+                        } else {
+                            // If no USA data, select the first country with data
+                            const availableCountries = Object.keys(globalData).filter(country => 
+                                globalData[country].data && globalData[country].data.length > 0
+                            );
+                            if (availableCountries.length > 0) {
+                                const firstCountry = availableCountries[0];
+                                countrySelect.property("value", firstCountry);
+                                updateChart(firstCountry);
+                            }
+                        }
+                    } else {
+                        // If a country is already selected, continue showing that country
+                        updateChart(currentCountry);
+                    }
+                }, 100); // Short delay to ensure DOM updates complete
+            }
+        }
+
+        // Calculate global statistics
+        function calculateGlobalStats(data) {
+            const stats = {
+                totalCountries: 0,
+                avgBasic: 0,
+                avgIntermediate: 0,
+                avgAdvanced: 0,
+                basicCount: 0,
+                intermediateCount: 0,
+                advancedCount: 0
+            };
+            
+            let basicSum = 0, intermediateSum = 0, advancedSum = 0;
+            
+            Object.values(data).forEach(countryData => {
+                if (countryData.data && countryData.data.length > 0) {
+                    stats.totalCountries++;
+                    
+                    // Calculate latest data for each country
+                    const latestData = countryData.data[countryData.data.length - 1];
+                    
+                    if (latestData.basic !== undefined) {
+                        basicSum += latestData.basic;
+                        stats.basicCount++;
+                    }
+                    if (latestData.intermediate !== undefined) {
+                        intermediateSum += latestData.intermediate;
+                        stats.intermediateCount++;
+                    }
+                    if (latestData.advanced !== undefined) {
+                        advancedSum += latestData.advanced;
+                        stats.advancedCount++;
+                    }
+                }
+            });
+            
+            stats.avgBasic = stats.basicCount > 0 ? basicSum / stats.basicCount : 0;
+            stats.avgIntermediate = stats.intermediateCount > 0 ? intermediateSum / stats.intermediateCount : 0;
+            stats.avgAdvanced = stats.advancedCount > 0 ? advancedSum / stats.advancedCount : 0;
+            
+            return stats;
+        }
+
+        // Display global overview
+        function showGlobalOverview() {
+            const stats = calculateGlobalStats(globalData);
+            
+            // Display statistics cards
+            const statsContainer = d3.select("#globalStats");
+            statsContainer.selectAll("*").remove();
+            
+            const statsData = [
+                { label: "Number of Participating Countries", value: stats.totalCountries, unit: "" },
+                { label: "Average Basic Education Unemployment Rate", value: stats.avgBasic.toFixed(2), unit: "%" },
+                { label: "Average Intermediate Education Unemployment Rate", value: stats.avgIntermediate.toFixed(2), unit: "%" },
+                { label: "Average Advanced Education Unemployment Rate", value: stats.avgAdvanced.toFixed(2), unit: "%" }
+            ];
+            
+            statsContainer.selectAll(".stat-card")
+                .data(statsData)
+                .enter().append("div")
+                .attr("class", "stat-card")
+                .html(d => `
+                    <div class="stat-value">${d.value}${d.unit}</div>
+                    <div class="stat-label">${d.label}</div>
+                `);
+            
+            // Draw trend chart
+            drawTrendChart();
+        }
+
+        // Draw global trend chart
+        function drawTrendChart() {
+            const svg = d3.select("#trendChart");
+            svg.selectAll("*").remove();
+            
+            const margin = {top: 20, right: 60, bottom: 40, left: 60};
+            const width = svg.node().getBoundingClientRect().width - margin.left - margin.right;
+            const height = 250;
+            
+            const g = svg.append("g")
+                .attr("transform", `translate(${margin.left},${margin.top})`);
+            
+            // Prepare data: calculate global average by year (improved calculation method with outlier filtering)
+            const yearlyData = {};
+            
+            // Collect data from all years
+            Object.values(globalData).forEach(countryData => {
+                countryData.data.forEach(d => {
+                    if (!yearlyData[d.year]) {
+                        yearlyData[d.year] = { basic: [], intermediate: [], advanced: [] };
+                    }
+                    // Only add non-null valid data and filter outliers
+                    if (d.basic !== undefined && d.basic !== null && !isNaN(d.basic) && d.basic >= 0 && d.basic <= 100) {
+                        yearlyData[d.year].basic.push(d.basic);
+                    }
+                    if (d.intermediate !== undefined && d.intermediate !== null && !isNaN(d.intermediate) && d.intermediate >= 0 && d.intermediate <= 100) {
+                        yearlyData[d.year].intermediate.push(d.intermediate);
+                    }
+                    if (d.advanced !== undefined && d.advanced !== null && !isNaN(d.advanced) && d.advanced >= 0 && d.advanced <= 100) {
+                        yearlyData[d.year].advanced.push(d.advanced);
+                    }
+                });
+            });
+            
+            // Calculate annual averages
+            const trendData = Object.keys(yearlyData)
+                .map(year => {
+                    const yearNum = +year;
+                    const yearDataObj = yearlyData[year];
+                    
+                    // For each education level, calculate the average unemployment rate of countries with data for that year
+                    const basicAvg = yearDataObj.basic.length > 0 ? 
+                        yearDataObj.basic.reduce((sum, val) => sum + val, 0) / yearDataObj.basic.length : null;
+                    const intermediateAvg = yearDataObj.intermediate.length > 0 ? 
+                        yearDataObj.intermediate.reduce((sum, val) => sum + val, 0) / yearDataObj.intermediate.length : null;
+                    const advancedAvg = yearDataObj.advanced.length > 0 ? 
+                        yearDataObj.advanced.reduce((sum, val) => sum + val, 0) / yearDataObj.advanced.length : null;
+                    
+                    return {
+                        year: yearNum,
+                        basic: basicAvg,
+                        intermediate: intermediateAvg,
+                        advanced: advancedAvg,
+                        // Add data point statistics for debugging
+                        basicCount: yearDataObj.basic.length,
+                        intermediateCount: yearDataObj.intermediate.length,
+                        advancedCount: yearDataObj.advanced.length
+                    };
+                })
+                .filter(d => d.basic !== null || d.intermediate !== null || d.advanced !== null)
+                .sort((a, b) => a.year - b.year);
+            
+            console.log("Global trend data sample:", trendData.slice(0, 10));
+            
+            // Scales
+            const xScale = d3.scaleLinear()
+                .domain(d3.extent(trendData, d => d.year))
+                .range([0, width]);
+            
+            const allValues = trendData.flatMap(d => [d.basic, d.intermediate, d.advanced]).filter(v => v !== null);
+            const yScale = d3.scaleLinear()
+                .domain([0, d3.max(allValues) * 1.1])
+                .range([height, 0]);
+            
+            // Axes
+            g.append("g")
+                .attr("transform", `translate(0,${height})`)
+                .call(d3.axisBottom(xScale).tickFormat(d3.format("d")));
+            
+            g.append("g")
+                .call(d3.axisLeft(yScale));
+            
+            // Add grid lines
+            g.selectAll(".grid-line-y")
+                .data(yScale.ticks())
+                .enter().append("line")
+                .attr("class", "grid-line grid-line-y")
+                .attr("x1", 0)
+                .attr("x2", width)
+                .attr("y1", d => yScale(d))
+                .attr("y2", d => yScale(d));
+            
+            // Line generator
+            const line = d3.line()
+                .x(d => xScale(d.year))
+                .y(d => yScale(d.value))
+                .curve(d3.curveMonotoneX)
+                .defined(d => d.value !== null); // Only draw points with data
+            
+            // Draw three lines
+            const educationTypes = [
+                { key: 'basic', color: '#e74c3c', name: 'Basic Education' },
+                { key: 'intermediate', color: '#f39c12', name: 'Intermediate Education' },
+                { key: 'advanced', color: '#2980b9', name: 'Advanced Education' }
+            ];
+            
+            educationTypes.forEach(type => {
+                const lineData = trendData
+                    .filter(d => d[type.key] !== null)
+                    .map(d => ({ year: d.year, value: d[type.key], count: d[type.key + 'Count'] }));
+                
+                if (lineData.length > 1) {
+                    // Draw line
+                    g.append("path")
+                        .datum(lineData)
+                        .attr("fill", "none")
+                        .attr("stroke", type.color)
+                        .attr("stroke-width", 3)
+                        .attr("d", line);
+                    
+                    // Add data points
+                    g.selectAll(`.trend-dot-${type.key}`)
+                        .data(lineData)
+                        .enter().append("circle")
+                        .attr("class", `trend-dot-${type.key}`)
+                        .attr("cx", d => xScale(d.year))
+                        .attr("cy", d => yScale(d.value))
+                        .attr("r", 3)
+                        .attr("fill", type.color)
+                        .attr("stroke", "white")
+                        .attr("stroke-width", 1)
+                        .style("cursor", "pointer")
+                        .on("mouseover", function(event, d) {
+                            // Show detailed tooltip
+                            const tooltip = d3.select("#tooltip");
+                            tooltip
+                                .style("opacity", 1)
+                                .html(`
+                                    <strong>${type.name}</strong><br/>
+                                    Year: ${d.year}<br/>
+                                    Average Unemployment Rate: ${d.value.toFixed(2)}%<br/>
+                                    Countries with data: ${d.count}
+                                `)
+                                .style("left", (event.pageX + 10) + "px")
+                                .style("top", (event.pageY - 10) + "px");
+                        })
+                        .on("mouseout", function() {
+                            d3.select("#tooltip").style("opacity", 0);
+                        });
+                }
+            });
+            
+            // Add simple legend
+            const legend = g.append("g")
+                .attr("transform", `translate(${width - 160}, -10)`);
+            
+            educationTypes.forEach((type, i) => {
+                const legendItem = legend.append("g")
+                    .attr("transform", `translate(0, ${i * 25})`);
+                
+                legendItem.append("line")
+                    .attr("x1", 0).attr("x2", 15)
+                    .attr("y1", 0).attr("y2", 0)
+                    .attr("stroke", type.color)
+                    .attr("stroke-width", 3);
+                
+                legendItem.append("text")
+                    .attr("x", 20).attr("y", 0)
+                    .attr("dy", "0.35em")
+                    .style("font-size", "15px")
+                    .text(type.name);
+            });
+        }
+
+        // Load data
+        console.log("Trying to load data file: education_unemployment_data.json");
+        
+        // Check current URL
+        console.log("Current page URL:", window.location.href);
+        
+        d3.json("education_unemployment_data.json").then(function(data) {
+            console.log("Data loaded successfully!", data);
+            globalData = data;
+            
+            // Check if data is valid
+            if (!data || typeof data !== 'object') {
+                throw new Error("Loaded data is invalid");
+            }
+            
+            // Populate country selector
+            const countrySelect = d3.select("#countrySelect");
+            const countries = Object.keys(data).sort();
+            
+            if (countries.length === 0) {
+                throw new Error("No country information found in data");
+            }
+            
+            countrySelect.selectAll("option.country")
+                .data(countries)
+                .enter().append("option")
+                .attr("class", "country")
+                .attr("value", d => d)
+                .text(d => d);
+            
+            // Listen for country selection changes
+            countrySelect.on("change", function() {
+                const selectedCountry = this.value;
+                if (selectedCountry) {
+                    updateChart(selectedCountry);
+                } else {
+                    clearChart();
+                }
+            });
+            
+            // Listen for view mode changes
+            d3.select("#viewMode").on("change", function() {
+                switchView(this.value);
+            });
+            
+            console.log(`Data loading complete, total ${countries.length} countries`);
+            
+            // Default to overview display
+            switchView('overview');
+            
+        }).catch(function(error) {
+            console.error("Error loading data:", error);
+            console.error("Error details:", error.message);
+            
+            // Show detailed error message
+            const errorMessage = `
+                Unable to load data file!
+                
+                Error message: ${error.message}
+                
+                Possible solutions:
+                1. Make sure you access the page through HTTP server (http://localhost:8000)
+                2. Make sure education_unemployment_data.json file is in the same directory
+                3. Check browser console for more detailed information
+                
+                Current URL: ${window.location.href}
+            `;
+            
+            alert(errorMessage);
+            
+            // Also display error message on page
+            const countryInfo = d3.select("#countryInfo");
+            const countryNameEl = d3.select("#countryName");
+            const dataSummary = d3.select("#dataSummary");
+            
+            countryNameEl.text("Data loading failed");
+            dataSummary.html(`
+                Error: ${error.message}<br/>
+                Please make sure to access this page through HTTP server (http://localhost:8000)<br/>
+                Current URL: ${window.location.href}
+            `);
+            countryInfo.style("display", "block");
+        });
+
+        function updateChart(countryName) {
+            currentCountry = countryName;
+            const countryData = globalData[countryName];
+            
+            if (!countryData || !countryData.data || countryData.data.length === 0) {
+                alert("No available data for this country");
+                return;
+            }
+            
+            // Make sure chart is initialized
+            if (!countryChart.svg || !countryChart.g) {
+                initCountryChart();
+                if (!countryChart.svg || !countryChart.g) {
+                    console.error("Unable to initialize chart");
+                    return;
+                }
+            }
+            
+            // Update country information
+            updateCountryInfo(countryName, countryData);
+            
+            // Prepare data
+            const educationTypes = ['basic', 'intermediate', 'advanced'];
+            const chartData = [];
+            
+            educationTypes.forEach(type => {
+                const typeData = countryData.data
+                    .filter(d => d[type] !== undefined && d[type] !== null)
+                    .map(d => ({
+                        year: d.year,
+                        rate: d[type],
+                        type: type
+                    }))
+                    .sort((a, b) => a.year - b.year);
+                
+                if (typeData.length > 0) {
+                    chartData.push({
+                        type: type,
+                        values: typeData
+                    });
+                }
+            });
+            
+            if (chartData.length === 0) {
+                alert("No available data for this country");
+                return;
+            }
+            
+            // Calculate chart dimensions
+            const containerWidth = countryChart.svg.node().getBoundingClientRect().width;
+            const containerHeight = countryChart.svg.node().getBoundingClientRect().height;
+            const width = containerWidth - countryChart.margin.left - countryChart.margin.right;
+            const height = containerHeight - countryChart.margin.top - countryChart.margin.bottom;
+            
+            // Update scales
+            const allYears = chartData.flatMap(d => d.values.map(v => v.year));
+            const allRates = chartData.flatMap(d => d.values.map(v => v.rate));
+            
+            countryChart.xScale.domain(d3.extent(allYears));
+            countryChart.yScale.domain([0, d3.max(allRates) * 1.1]);
+            
+            // Update axes
+            countryChart.xAxis.transition().duration(1000)
+                .call(d3.axisBottom(countryChart.xScale).tickFormat(d3.format("d")));
+            countryChart.yAxis.transition().duration(1000)
+                .call(d3.axisLeft(countryChart.yScale));
+            
+            // Add grid lines
+            countryChart.g.selectAll(".grid-line").remove();
+            
+            // Y-axis grid lines
+            countryChart.g.selectAll(".y-grid")
+                .data(countryChart.yScale.ticks())
+                .enter().append("line")
+                .attr("class", "grid-line y-grid")
+                .attr("x1", 0)
+                .attr("x2", width)
+                .attr("y1", d => countryChart.yScale(d))
+                .attr("y2", d => countryChart.yScale(d));
+            
+            // Update lines
+            const lines = countryChart.g.selectAll(".education-line")
+                .data(chartData, d => d.type);
+            
+            lines.exit().remove();
+            
+            const linesEnter = lines.enter().append("path")
+                .attr("class", d => `education-line line ${d.type}`)
+                .attr("d", d => countryChart.line(d.values))
+                .style("opacity", 0);
+            
+            lines.merge(linesEnter)
+                .transition().duration(1000)
+                .attr("d", d => countryChart.line(d.values))
+                .style("opacity", 1);
+            
+            // Update data points
+            const dotsContainer = countryChart.g.selectAll(".dots-container")
+                .data(chartData, d => d.type);
+            
+            dotsContainer.exit().remove();
+            
+            const dotsEnter = dotsContainer.enter().append("g")
+                .attr("class", "dots-container");
+            
+            const dotsContainerMerged = dotsContainer.merge(dotsEnter);
+            
+            const dots = dotsContainerMerged.selectAll(".dot")
+                .data(d => d.values, d => `${d.year}-${d.type}`);
+            
+            dots.exit().remove();
+            
+            dots.enter().append("circle")
+                .attr("class", d => `dot ${d.type}`)
+                .attr("cx", d => countryChart.xScale(d.year))
+                .attr("cy", d => countryChart.yScale(d.rate))
+                .style("opacity", 0)
+                .on("mouseover", function(event, d) {
+                    showTooltip(event, d, countryName);
+                })
+                .on("mouseout", hideTooltip)
+                .transition().duration(1000)
+                .style("opacity", 1);
+            
+            dots.transition().duration(1000)
+                .attr("cx", d => countryChart.xScale(d.year))
+                .attr("cy", d => countryChart.yScale(d.rate));
+        }
+        
+        function updateCountryInfo(countryName, countryData) {
+            const countryInfo = d3.select("#countryInfo");
+            const countryNameEl = d3.select("#countryName");
+            const dataSummary = d3.select("#dataSummary");
+            
+            countryNameEl.text(countryName);
+            
+            const yearRange = d3.extent(countryData.data, d => d.year);
+            const dataPoints = countryData.data.length;
+            
+            dataSummary.text(`Data coverage: ${yearRange[0]} - ${yearRange[1]} (${dataPoints} data points)`);
+            
+            countryInfo.style("display", "block");
+        }
+        
+        function clearChart() {
+            currentCountry = null;
+            d3.select("#countryInfo").style("display", "none");
+            if (countryChart.g) {
+                countryChart.g.selectAll(".education-line").remove();
+                countryChart.g.selectAll(".dots-container").remove();
+                countryChart.g.selectAll(".grid-line").remove();
+                if (countryChart.xAxis) countryChart.xAxis.selectAll("*").remove();
+                if (countryChart.yAxis) countryChart.yAxis.selectAll("*").remove();
+            }
+        }
+        
+        // Tooltip functions
+        function showTooltip(event, d, countryName) {
+            const tooltip = d3.select("#tooltip");
+            const educationTypeNames = {
+                'basic': 'Basic Education',
+                'intermediate': 'Intermediate Education', 
+                'advanced': 'Advanced Education'
+            };
+            
+            tooltip
+                .style("opacity", 1)
+                .html(`
+                    <strong>${countryName}</strong><br/>
+                    Year: ${d.year}<br/>
+                    Education Level: ${educationTypeNames[d.type]}<br/>
+                    Unemployment Rate: ${d.rate.toFixed(2)}%
+                `)
+                .style("left", (event.pageX + 10) + "px")
+                .style("top", (event.pageY - 10) + "px");
+        }
+        
+        function hideTooltip() {
+            d3.select("#tooltip").style("opacity", 0);
+        }
+        
+        // Window resize handling
+        window.addEventListener('resize', function() {
+            if (currentView === 'country' && currentCountry) {
+                setTimeout(() => {
+                    initCountryChart();
+                    updateChart(currentCountry);
+                }, 100);
+            } else if (currentView === 'overview') {
+                setTimeout(() => {
+                    showGlobalOverview();
+                }, 100);
+            }
+        });
+    </script>
+</body>
+</html>

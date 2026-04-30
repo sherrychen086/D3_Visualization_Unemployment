@@ -1,0 +1,1216 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unemployment Rate - Global Data Explorer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/topojson@3"></script>
+    <style>
+        body {
+            background: #f8f9fa;
+        }
+        .navbar {
+            background: #003d82 !important;
+            border-bottom: 3px solid #0066cc;
+        }
+        .navbar-brand {
+            color: white !important;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        #map-viz {
+            width: 100%;
+            height: calc(100vh - 350px);
+            min-height: 600px;
+            position: relative;
+            background: #f8f9fb;
+            overflow: hidden;
+        }
+        #worldMap {
+            display: block !important;
+            width: 100%;
+            height: 100%;
+        }
+        .country-path {
+            stroke: #fff;
+            stroke-width: 0.5;
+            cursor: pointer;
+            transition: stroke 0.3s ease, stroke-width 0.3s ease;
+        }
+        .country-path:hover {
+            stroke: #333;
+            stroke-width: 1.5;
+        }
+        .country-path.highlighted {
+            stroke: #ff6b00;
+            stroke-width: 2;
+            stroke-opacity: 0.7;
+        }
+        .tooltip {
+            position: fixed;
+            background: rgba(0, 0, 0, 0.85);
+            color: white;
+            padding: 10px 14px;
+            border-radius: 4px;
+            font-size: 13px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s;
+            z-index: 1000;
+            max-width: 220px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        .tooltip.visible {
+            opacity: 1;
+        }
+        .tooltip-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .tooltip-value {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .legend-container {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 16px;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .legend-gradient {
+            width: 240px;
+            height: 20px;
+            border-radius: 3px;
+            margin-bottom: 6px;
+            border: 1px solid #e8eaed;
+        }
+        .legend-labels {
+            display: flex;
+            justify-content: space-between;
+            color: #5a6c7d;
+            font-size: 12px;
+        }
+        .zoom-controls {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .zoom-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid #dee2e6;
+            background: white;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .zoom-btn:hover {
+            background: #0066cc;
+            color: white;
+        }
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .mini-bar-container {
+            width: 100px;
+            height: 20px;
+            background: #f0f0f0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .mini-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s ease;
+        }
+        .rate-cell {
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+        }
+        .rate-high { color: #dc3545; }
+        .rate-medium { color: #ffc107; }
+        .rate-low { color: #28a745; }
+        .trend-line {
+            fill: none;
+            stroke: #667eea;
+            stroke-width: 3;
+        }
+        .trend-dot {
+            fill: #667eea;
+            stroke: white;
+            stroke-width: 2;
+            cursor: pointer;
+        }
+        .grid-line {
+            stroke: #e0e0e0;
+            stroke-width: 1;
+            stroke-dasharray: 2,2;
+        }
+        #trend-chart {
+            width: 100%;
+            height: 500px;
+        }
+        .country-info-panel {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: white;
+            padding: 16px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            width: 250px;
+            z-index: 100;
+            animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        .info-item {
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .info-item:last-of-type {
+            border-bottom: none;
+        }
+        .timeline-slider {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 10px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+        }
+        .form-range::-webkit-slider-thumb {
+            background: #0066cc;
+        }
+        .form-range::-moz-range-thumb {
+            background: #0066cc;
+        }
+        .btn-close {
+            padding: 0;
+            width: 20px;
+            height: 20px;
+        }
+        #miniSparkline {
+            width: 100%;
+            height: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-screen" id="loadingScreen">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="mt-3">Loading data...</p>
+    </div>
+    <nav class="navbar navbar-dark">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">Geographic Distribution of Unemployment | World Map Visualization</span>
+        </div>
+    </nav>
+    <div class="container-fluid mt-3">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white border-bottom border-primary border-2">
+                <h1 class="h3 mb-2 text-primary">Unemployment Rate Around the World</h1>
+                <p class="text-muted mb-0">
+                    Unemployment rate is the share of the labor force that is jobless, expressed as a percentage. 
+                    It is a lagging indicator, meaning that it generally rises or falls in the wake of changing economic conditions.
+                </p>
+            </div>
+            <ul class="nav nav-tabs px-3" id="mainTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="map-tab" data-bs-toggle="tab" data-bs-target="#mapTab" type="button" role="tab">Map</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="table-tab" data-bs-toggle="tab" data-bs-target="#tableTab" type="button" role="tab">Data</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="trend-tab" data-bs-toggle="tab" data-bs-target="#trendTab" type="button" role="tab">Trends</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="insights-tab" data-bs-toggle="tab" data-bs-target="#insightsTab" type="button" role="tab">Insights</button>
+                </li>
+            </ul>
+            <div class="tab-content" id="mainTabContent">
+                <div class="tab-pane fade show active" id="mapTab" role="tabpanel">
+                    <div class="p-3 bg-light border-bottom">
+                        <div class="row g-3 align-items-center">
+                            <div class="col-auto">
+                                <label class="col-form-label">Year:</label>
+                            </div>
+                            <div class="col-auto">
+                                <select id="yearSelect" class="form-select"></select>
+                            </div>
+                            <div class="col-auto">
+                                <button id="playBtn" class="btn btn-primary">
+                                    <i class="bi bi-play-fill"></i> Play
+                                </button>
+                                <button id="resetBtn" class="btn btn-outline-secondary">
+                                    <i class="bi bi-arrow-clockwise"></i> Reset
+                                </button>
+                            </div>
+                            <div class="col-auto">
+                                <label class="col-form-label">Highlight:</label>
+                            </div>
+                            <div class="col-auto">
+                                <select id="mapCountrySelect" class="form-select">
+                                    <option value="">-- Select to highlight --</option>
+                                </select>
+                            </div>
+                            <div class="col-auto ms-auto">
+                                <div class="d-flex gap-2">
+                                    <div class="card">
+                                        <div class="card-body p-2 text-center">
+                                            <small class="text-muted d-block">Global Avg</small>
+                                            <strong class="text-primary" id="avgRate">—</strong>
+                                        </div>
+                                    </div>
+                                    <div class="card">
+                                        <div class="card-body p-2 text-center">
+                                            <small class="text-muted d-block">Highest</small>
+                                            <strong class="text-danger" id="maxRate">—</strong>
+                                        </div>
+                                    </div>
+                                    <div class="card">
+                                        <div class="card-body p-2 text-center">
+                                            <small class="text-muted d-block">Lowest</small>
+                                            <strong class="text-success" id="minRate">—</strong>
+                                        </div>
+                                    </div>
+                                    <div class="card">
+                                        <div class="card-body p-2 text-center">
+                                            <small class="text-muted d-block">Countries</small>
+                                            <strong id="countryCount">—</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Timeline Slider -->
+                    <div class="timeline-slider" id="timelineSlider">
+                        <div class="d-flex align-items-center gap-3">
+                            <label class="form-label small text-muted mb-0 text-nowrap">Timeline:</label>
+                            <span class="small text-muted" id="sliderMinYear">1991</span>
+                            <input type="range" class="form-range flex-grow-1" id="yearSlider" min="0" max="100" value="100">
+                            <span class="fw-bold text-primary" id="sliderCurrentYear">2023</span>
+                            <span class="small text-muted" id="sliderMaxYear">2024</span>
+                        </div>
+                    </div>
+                    
+                    <div id="map-viz">
+                        <svg id="worldMap"></svg>
+                        
+                        <!-- Country Info Panel -->
+                        <div class="country-info-panel" id="countryInfoPanel" style="display: none;">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h6 class="mb-0" id="panelCountryName">Country</h6>
+                                <button class="btn-close btn-sm" id="closePanel"></button>
+                            </div>
+                            <div class="info-item">
+                                <small class="text-muted">Current Rate</small>
+                                <div class="h5 mb-0" id="panelCurrentRate">—</div>
+                            </div>
+                            <div class="info-item">
+                                <small class="text-muted">Trend (vs. previous year)</small>
+                                <div id="panelTrend">—</div>
+                            </div>
+                            <div class="info-item">
+                                <small class="text-muted">5-Year Average</small>
+                                <div id="panelAvg5">—</div>
+                            </div>
+                            <div class="mt-2">
+                                <canvas id="miniSparkline" width="200" height="40"></canvas>
+                            </div>
+                            <button class="btn btn-sm btn-outline-primary w-100 mt-2" id="viewTrendBtn">
+                                View Full Trend
+                            </button>
+                        </div>
+                        
+                        <div class="zoom-controls">
+                            <button class="btn btn-sm zoom-btn" id="zoomIn">+</button>
+                            <button class="btn btn-sm zoom-btn" id="zoomOut">−</button>
+                        </div>
+                        <div class="legend-container">
+                            <div class="fw-bold mb-2">Unemployment rate (%)</div>
+                            <div class="legend-gradient" id="legendGradient"></div>
+                            <div class="legend-labels">
+                                <span id="legendMin">0</span>
+                                <span id="legendMax">25+</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="tableTab" role="tabpanel">
+                    <div class="p-3 bg-light border-bottom">
+                        <div class="row g-3">
+                            <div class="col-auto">
+                                <label class="col-form-label">Year:</label>
+                            </div>
+                            <div class="col-auto">
+                                <select id="yearSelectTable" class="form-select"></select>
+                            </div>
+                            <div class="col-auto">
+                                <button id="playBtnTable" class="btn btn-primary">
+                                    <i class="bi bi-play-fill"></i> Play
+                                </button>
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" id="searchBox" class="form-control" placeholder="Search country...">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-3">
+                        <div class="table-responsive" style="max-height: 600px;">
+                            <table class="table table-hover">
+                                <thead class="table-light sticky-top">
+                                    <tr>
+                                        <th>Rank</th>
+                                        <th>Country</th>
+                                        <th>Unemployment Rate (%)</th>
+                                        <th>Visual</th>
+                                        <th>Year</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="trendTab" role="tabpanel">
+                    <div class="p-3 bg-light border-bottom">
+                        <div class="row g-3">
+                            <div class="col-auto">
+                                <label class="col-form-label">Select Country:</label>
+                            </div>
+                            <div class="col-auto">
+                                <select id="countrySelect" class="form-select" style="min-width: 300px;"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-3">
+                        <div class="alert alert-info">
+                            <h5 class="alert-heading" id="selectedCountryName">Select a country to view trends</h5>
+                            <p class="mb-0" id="trendSummary">—</p>
+                        </div>
+                        <svg id="trend-chart"></svg>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="insightsTab" role="tabpanel">
+                    <div class="p-4">
+                        <h4 class="mb-4"><i class="bi bi-lightbulb"></i> Key Insights from Global Unemployment Data</h4>
+                        
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title"><i class="bi bi-graph-up text-danger"></i> Regional Differences</h5>
+                                        <p class="card-text">Unemployment rates vary significantly across regions. Southern Europe and parts of Africa consistently show higher rates (>10%), while East Asian countries maintain lower rates (<5%).</p>
+                                        <ul class="small">
+                                            <li>North Africa & Middle East: Highest average rates (10-20%)</li>
+                                            <li>East Asia: Lowest average rates (3-5%)</li>
+                                            <li>Europe: Wide variation (3-20%) depending on sub-region</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title"><i class="bi bi-clock-history text-info"></i> Temporal Patterns</h5>
+                                        <p class="card-text">The data reveals several global economic events reflected in unemployment trends:</p>
+                                        <ul class="small">
+                                            <li><strong>2008-2009:</strong> Global Financial Crisis caused sharp increases worldwide</li>
+                                            <li><strong>2012-2013:</strong> European debt crisis led to peaks in Southern Europe</li>
+                                            <li><strong>2020:</strong> COVID-19 pandemic created temporary spikes globally</li>
+                                            <li><strong>2021-2023:</strong> Recovery period with gradual normalization</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title"><i class="bi bi-people text-success"></i> Economic Development</h5>
+                                        <p class="card-text">A clear correlation exists between economic development level and unemployment stability:</p>
+                                        <ul class="small">
+                                            <li><strong>Developed economies:</strong> Lower rates, more stable over time</li>
+                                            <li><strong>Developing economies:</strong> Higher volatility, sensitive to global shocks</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-12">
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <h5 class="card-title"><i class="bi bi-exclamation-triangle text-primary"></i> Key Observations</h5>
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <h6>Highest Rates (2023)</h6>
+                                                <p class="small mb-0">South Africa (~33%), Palestine, and several North African nations consistently show rates above 15%</p>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <h6>Lowest Rates (2023)</h6>
+                                                <p class="small mb-0">Qatar, Cambodia, Thailand, and several Southeast Asian countries maintain rates below 1%</p>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <h6>Global Average</h6>
+                                                <p class="small mb-0">The global average unemployment rate has stabilized around 5-6% post-pandemic, close to pre-2020 levels</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-12">
+                                <div class="alert alert-info">
+                                    <h6 class="alert-heading"><i class="bi bi-info-circle"></i> Data Interpretation Note</h6>
+                                    <p class="mb-0 small">These insights are based on modeled ILO estimates. Actual unemployment rates may vary due to differences in measurement methodologies, informal economy sizes, and data collection practices across countries. The visualization highlights general trends rather than precise comparisons.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer text-muted">
+                <small>
+                    <strong>Source:</strong> International Labour Organization (ILO) via World Bank • 
+                    <strong>Note:</strong> Modeled ILO estimates
+                </small>
+            </div>
+        </div>
+    </div>
+    <div class="tooltip" id="tooltip">
+        <div class="tooltip-title" id="tooltipCountry"></div>
+        <div class="tooltip-value" id="tooltipValue"></div>
+    </div>
+    <script>
+        let globalData = new Map();
+        let worldGeoData = null;
+        let currentYear = '2023';
+        let availableYears = [];
+        let svg, g, projection, path, zoom;
+        let isPlaying = false;
+        let playInterval = null;
+        let highlightedCountry = null;
+        const iso = {
+            '004':'AFG','008':'ALB','012':'DZA','024':'AGO','032':'ARG','051':'ARM',
+            '036':'AUS','040':'AUT','031':'AZE','050':'BGD','056':'BEL','204':'BEN',
+            '068':'BOL','070':'BIH','072':'BWA','076':'BRA','100':'BGR','854':'BFA',
+            '108':'BDI','116':'KHM','120':'CMR','124':'CAN','140':'CAF','148':'TCD',
+            '152':'CHL','156':'CHN','170':'COL','178':'COG','180':'COD','188':'CRI',
+            '384':'CIV','191':'HRV','192':'CUB','196':'CYP','203':'CZE','208':'DNK',
+            '262':'DJI','214':'DOM','218':'ECU','818':'EGY','222':'SLV','226':'GNQ',
+            '232':'ERI','233':'EST','231':'ETH','246':'FIN','250':'FRA','266':'GAB',
+            '270':'GMB','268':'GEO','276':'DEU','288':'GHA','300':'GRC','320':'GTM',
+            '324':'GIN','624':'GNB','328':'GUY','332':'HTI','340':'HND','348':'HUN',
+            '352':'ISL','356':'IND','360':'IDN','364':'IRN','368':'IRQ','372':'IRL',
+            '376':'ISR','380':'ITA','388':'JAM','392':'JPN','400':'JOR','398':'KAZ',
+            '404':'KEN','410':'KOR','414':'KWT','417':'KGZ','418':'LAO','428':'LVA',
+            '422':'LBN','426':'LSO','430':'LBR','434':'LBY','440':'LTU','442':'LUX',
+            '450':'MDG','454':'MWI','458':'MYS','466':'MLI','470':'MLT','478':'MRT',
+            '480':'MUS','484':'MEX','498':'MDA','496':'MNG','499':'MNE','504':'MAR',
+            '508':'MOZ','104':'MMR','516':'NAM','524':'NPL','528':'NLD','554':'NZL',
+            '558':'NIC','562':'NER','566':'NGA','578':'NOR','512':'OMN','586':'PAK',
+            '591':'PAN','598':'PNG','600':'PRY','604':'PER','608':'PHL','616':'POL',
+            '620':'PRT','634':'QAT','642':'ROU','643':'RUS','646':'RWA','682':'SAU',
+            '686':'SEN','688':'SRB','694':'SLE','702':'SGP','703':'SVK','705':'SVN',
+            '706':'SOM','710':'ZAF','728':'SSD','724':'ESP','144':'LKA','729':'SDN',
+            '752':'SWE','756':'CHE','760':'SYR','834':'TZA','764':'THA','768':'TGO',
+            '780':'TTO','788':'TUN','792':'TUR','800':'UGA','804':'UKR','784':'ARE',
+            '826':'GBR','840':'USA','858':'URY','860':'UZB','862':'VEN','704':'VNM',
+            '887':'YEM','894':'ZMB','716':'ZWE'
+        };
+        async function init() {
+            try {
+                const [world, csvText] = await Promise.all([
+                    d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json'),
+                    fetch('Data_Country.csv').then(r => r.text())
+                ]);
+                worldGeoData = topojson.feature(world, world.objects.countries);
+                const csvData = d3.csvParse(csvText);
+                processData(csvData);
+                initYearSelectors();
+                createMap();
+                setTimeout(() => {
+                    updateVisualization();
+                }, 100);
+                initCountrySelector();
+                initMapCountrySelector();
+                setupEventListeners();
+                document.getElementById('loadingScreen').style.display = 'none';
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('loadingScreen').innerHTML = `
+                    <div class="error-message">
+                        <div class="error-title">⚠️ Failed to load data</div>
+                        <p>Please ensure:</p>
+                        <ul style="margin: 12px 0; padding-left: 20px;">
+                            <li>Data_Country.csv is in the same directory</li>
+                            <li>You're running this through a local server</li>
+                            <li>Your internet connection is active (for map data)</li>
+                        </ul>
+                        <p><strong>Quick fix:</strong> Run <code>python -m http.server 8000</code> in this folder</p>
+                    </div>
+                `;
+            }
+        }
+        function processData(csvData) {
+            csvData.forEach(row => {
+                const code = row['Country Code'];
+                const name = row['Country Name'];
+                if (!code) return;
+                const yearData = {};
+                Object.keys(row).forEach(key => {
+                    if (!isNaN(key) && key.length === 4 && row[key]) {
+                        const rate = parseFloat(row[key]);
+                        if (!isNaN(rate)) {
+                            yearData[key] = rate;
+                            if (!availableYears.includes(key)) availableYears.push(key);
+                        }
+                    }
+                });
+                if (Object.keys(yearData).length > 0) {
+                    globalData.set(code, { name, years: yearData });
+                }
+            });
+            availableYears.sort();
+            currentYear = availableYears[availableYears.length - 1] || '2023';
+        }
+        function initYearSelectors() {
+            const selectors = ['yearSelect', 'yearSelectTable'];
+            selectors.forEach(id => {
+                const select = document.getElementById(id);
+                availableYears.forEach(year => {
+                    const opt = document.createElement('option');
+                    opt.value = year;
+                    opt.textContent = year;
+                    if (year === currentYear) opt.selected = true;
+                    select.appendChild(opt);
+                });
+            });
+        }
+        function createMap() {
+            const container = document.getElementById('map-viz');
+            const width = container.clientWidth || 1200;
+            const height = container.clientHeight || 600;
+            svg = d3.select('#worldMap')
+                .attr('width', width)
+                .attr('height', height)
+                .style('display', 'block');
+            projection = d3.geoNaturalEarth1()
+                .scale(width / 6.5)  
+                .translate([width / 2, height / 1.8]);  
+            path = d3.geoPath(projection);
+            zoom = d3.zoom()
+                .scaleExtent([1, 8])  
+                .on('zoom', e => g.attr('transform', e.transform));  
+            svg.call(zoom);
+            svg.on('click', function(event) {
+                if (event.target.tagName === 'svg') {
+                    document.getElementById('mapCountrySelect').value = '';
+                    highlightCountry('');
+                }
+            });
+            g = svg.append('g');
+            g.selectAll('path')
+                .data(worldGeoData.features)  
+                .enter()
+                .append('path')
+                .attr('class', 'country-path')  
+                .attr('d', path)  
+                .on('mouseover', showTooltip)  
+                .on('mousemove', moveTooltip)  
+                .on('mouseout', hideTooltip)  
+                .on('click', function(event, d) {
+                    event.stopPropagation();
+                    const numericCode = String(d.id).padStart(3, '0');
+                    const code = iso[numericCode];
+                    if (code) {
+                        document.getElementById('mapCountrySelect').value = code;
+                        highlightCountry(code);
+                        showCountryInfoPanel(code);
+                    }
+                });
+        }
+        function updateVisualization() {
+            const rates = [];
+            globalData.forEach(d => {
+                if (d.years[currentYear]) rates.push(d.years[currentYear]);
+            });
+            if (rates.length === 0) return;
+            const min = d3.min(rates);
+            const max = d3.max(rates);
+            const avg = d3.mean(rates);
+            document.getElementById('avgRate').textContent = avg.toFixed(1) + '%';
+            document.getElementById('maxRate').textContent = max.toFixed(1) + '%';
+            document.getElementById('minRate').textContent = min.toFixed(1) + '%';
+            document.getElementById('countryCount').textContent = rates.length;
+            
+            const colorScale = d3.scaleSequential()
+                .domain([min, max])
+                .interpolator(d3.interpolateRgb('#e3f2fd', '#4a148c'));
+            
+            g.selectAll('path')
+                .transition()
+                .duration(400)
+                .attr('fill', d => {
+                    const code = iso[String(d.id).padStart(3, '0')];
+                    const data = globalData.get(code);
+                    if (data && data.years[currentYear]) {
+                        return colorScale(data.years[currentYear]);
+                    }
+                    return '#e0e0e0';
+                });
+            updateLegend(min, max, colorScale);
+            updateTable();
+            if (highlightedCountry) {
+                setTimeout(() => {
+                    const highlightedPath = g.selectAll('path')
+                        .filter(d => {
+                            const code = iso[String(d.id).padStart(3, '0')];
+                            return code === highlightedCountry;
+                        });
+                    highlightedPath
+                        .classed('highlighted', true)
+                        .raise();
+                }, 400);
+            }
+        }
+        function updateLegend(min, max, colorScale) {
+            const gradient = document.getElementById('legendGradient');
+            const steps = 20;  
+            let gradientStr = 'linear-gradient(to right';
+            for (let i = 0; i <= steps; i++) {
+                const val = min + (max - min) * i / steps;
+                gradientStr += `, ${colorScale(val)} ${i * 100 / steps}%`;
+            }
+            gradientStr += ')';
+            gradient.style.background = gradientStr;
+            document.getElementById('legendMin').textContent = min.toFixed(1);
+            document.getElementById('legendMax').textContent = max.toFixed(1);
+        }
+        function updateTable() {
+            const tbody = document.getElementById('tableBody');
+            const searchTerm = document.getElementById('searchBox').value.toLowerCase();
+            const data = [];
+            globalData.forEach((v, k) => {
+                if (v.years[currentYear] && v.name.toLowerCase().includes(searchTerm)) {
+                    data.push({ code: k, name: v.name, rate: v.years[currentYear] });
+                }
+            });
+            data.sort((a, b) => b.rate - a.rate);
+            const maxRate = d3.max(data, d => d.rate) || 30;
+            tbody.innerHTML = data.map((d, i) => {
+                const rateClass = d.rate > 15 ? 'rate-high' : d.rate > 8 ? 'rate-medium' : 'rate-low';
+                const barWidth = (d.rate / maxRate * 100).toFixed(1);
+                return `
+                    <tr>
+                        <td>${i + 1}</td>
+                        <td>${d.name}</td>
+                        <td class="rate-cell ${rateClass}">${d.rate.toFixed(2)}%</td>
+                        <td>
+                            <div class="mini-bar-container">
+                                <div class="mini-bar" style="width: ${barWidth}%"></div>
+                            </div>
+                        </td>
+                        <td>${currentYear}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+        function showTooltip(event, d) {
+            const code = iso[String(d.id).padStart(3, '0')];
+            const data = globalData.get(code);
+            const tooltip = document.getElementById('tooltip');
+            if (data && data.years[currentYear]) {
+                document.getElementById('tooltipCountry').textContent = data.name;
+                document.getElementById('tooltipValue').textContent = 
+                    `${data.years[currentYear].toFixed(2)}% (${currentYear})`;
+                tooltip.classList.add('visible');
+            } 
+            else if (d.properties?.name) {
+                document.getElementById('tooltipCountry').textContent = d.properties.name;
+                document.getElementById('tooltipValue').textContent = 'No data';
+                tooltip.classList.add('visible');
+            }
+        }
+        function moveTooltip(event) {
+            const tooltip = document.getElementById('tooltip');
+            tooltip.style.left = event.pageX + 'px';
+            tooltip.style.top = event.pageY + 'px';
+        }
+        function hideTooltip() {
+            document.getElementById('tooltip').classList.remove('visible');
+        }
+        
+        function showCountryInfoPanel(countryCode) {
+            const panel = document.getElementById('countryInfoPanel');
+            const data = globalData.get(countryCode);
+            
+            if (!data) return;
+            
+            document.getElementById('panelCountryName').textContent = data.name;
+            
+            const currentRate = data.years[currentYear];
+            if (currentRate !== undefined) {
+                document.getElementById('panelCurrentRate').textContent = currentRate.toFixed(2) + '%';
+                
+                const yearIndex = availableYears.indexOf(currentYear);
+                if (yearIndex > 0) {
+                    const prevYear = availableYears[yearIndex - 1];
+                    const prevRate = data.years[prevYear];
+                    if (prevRate !== undefined) {
+                        const change = currentRate - prevRate;
+                        const arrow = change > 0 ? '↑' : change < 0 ? '↓' : '→';
+                        const color = change > 0 ? 'text-danger' : change < 0 ? 'text-success' : 'text-muted';
+                        document.getElementById('panelTrend').innerHTML = 
+                            `<span class="${color}">${arrow} ${Math.abs(change).toFixed(2)}%</span>`;
+                    }
+                }
+                
+                const recentYears = availableYears.slice(-5);
+                const recentRates = recentYears.map(y => data.years[y]).filter(r => r !== undefined);
+                if (recentRates.length > 0) {
+                    const avg5 = d3.mean(recentRates);
+                    document.getElementById('panelAvg5').textContent = avg5.toFixed(2) + '%';
+                }
+                
+                drawSparkline(countryCode);
+            }
+            
+            panel.style.display = 'block';
+        }
+        
+        function drawSparkline(countryCode) {
+            const canvas = document.getElementById('miniSparkline');
+            const ctx = canvas.getContext('2d');
+            const data = globalData.get(countryCode);
+            
+            if (!data) return;
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const years = availableYears.slice(-10);
+            const values = years.map(y => data.years[y]).filter(v => v !== undefined);
+            
+            if (values.length < 2) return;
+            
+            const maxVal = Math.max(...values);
+            const minVal = Math.min(...values);
+            const range = maxVal - minVal || 1;
+            
+            ctx.strokeStyle = '#0066cc';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            
+            values.forEach((val, i) => {
+                const x = (i / (values.length - 1)) * (canvas.width - 10) + 5;
+                const y = canvas.height - 5 - ((val - minVal) / range) * (canvas.height - 10);
+                
+                if (i === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            });
+            
+            ctx.stroke();
+            
+            ctx.fillStyle = '#0066cc';
+            values.forEach((val, i) => {
+                const x = (i / (values.length - 1)) * (canvas.width - 10) + 5;
+                const y = canvas.height - 5 - ((val - minVal) / range) * (canvas.height - 10);
+                ctx.beginPath();
+                ctx.arc(x, y, 3, 0, 2 * Math.PI);
+                ctx.fill();
+            });
+        }
+        
+        function initCountrySelector() {
+            const select = document.getElementById('countrySelect');
+            const countries = [];
+            globalData.forEach((v, k) => {
+                countries.push({ code: k, name: v.name });
+            });
+            countries.sort((a, b) => a.name.localeCompare(b.name));
+            const defaultOpt = document.createElement('option');
+            defaultOpt.value = '';
+            defaultOpt.textContent = '-- Select a country --';
+            select.appendChild(defaultOpt);
+            countries.forEach(country => {
+                const opt = document.createElement('option');
+                opt.value = country.code;
+                opt.textContent = country.name;
+                select.appendChild(opt);
+            });
+        }
+        function initMapCountrySelector() {
+            const select = document.getElementById('mapCountrySelect');
+            const countries = [];
+            globalData.forEach((v, k) => {
+                countries.push({ code: k, name: v.name });
+            });
+            countries.sort((a, b) => a.name.localeCompare(b.name));
+            countries.forEach(country => {
+                const opt = document.createElement('option');
+                opt.value = country.code;
+                opt.textContent = country.name;
+                select.appendChild(opt);
+            });
+        }
+        function highlightCountry(countryCode) {
+            g.selectAll('path').classed('highlighted', false);
+            
+            highlightedCountry = countryCode;
+            if (!countryCode) {
+                svg.transition()
+                    .duration(800)  
+                    .ease(d3.easeCubicInOut)  
+                    .call(zoom.transform, d3.zoomIdentity);
+                return;
+            }
+            let numericCode = null;
+            for (const [key, value] of Object.entries(iso)) {
+                if (value === countryCode) {
+                    numericCode = key;
+                    break;
+                }
+            }
+            if (numericCode) {
+                const countryPath = g.selectAll('path')
+                    .filter(d => String(d.id).padStart(3, '0') === numericCode);
+                countryPath.classed('highlighted', true).raise();  
+                const bounds = path.bounds(countryPath.datum());
+                const dx = bounds[1][0] - bounds[0][0];  
+                const dy = bounds[1][1] - bounds[0][1];  
+                const x = (bounds[0][0] + bounds[1][0]) / 2;  
+                const y = (bounds[0][1] + bounds[1][1]) / 2;  
+                const container = document.getElementById('map-viz');
+                const width = container.clientWidth;
+                const height = container.clientHeight;
+                const scale = Math.min(8, 0.85 / Math.max(dx / width, dy / height));  
+                const translate = [width / 2 - scale * x, height / 2 - scale * y];
+                svg.transition()
+                    .duration(900)  
+                    .ease(d3.easeCubicInOut)  
+                    .call(
+                        zoom.transform,
+                        d3.zoomIdentity
+                            .translate(translate[0], translate[1])
+                            .scale(scale)
+                    );
+            }
+        }
+        function drawTrendChart(countryCode) {
+            const svg = d3.select('#trend-chart');
+            svg.selectAll('*').remove();  
+            if (!countryCode) {
+                return;
+            }
+            const countryData = globalData.get(countryCode);
+            if (!countryData) return;
+            const data = [];
+            Object.keys(countryData.years).forEach(year => {
+                data.push({
+                    year: parseInt(year),
+                    rate: countryData.years[year]
+                });
+            });
+            data.sort((a, b) => a.year - b.year);
+            if (data.length === 0) return;
+            document.getElementById('selectedCountryName').textContent = 
+                `${countryData.name} - Unemployment Rate Trend`;
+            const avgRate = d3.mean(data, d => d.rate);
+            const minRate = d3.min(data, d => d.rate);
+            const maxRate = d3.max(data, d => d.rate);
+            document.getElementById('trendSummary').textContent = 
+                `Average: ${avgRate.toFixed(2)}% | Min: ${minRate.toFixed(2)}% | Max: ${maxRate.toFixed(2)}% | Data points: ${data.length}`;
+            
+            const container = document.querySelector('#trendTab .p-3');
+            const width = container.clientWidth - 48;
+            const height = 500;
+            const margin = { top: 40, right: 40, bottom: 60, left: 60 };
+            const chartWidth = width - margin.left - margin.right;
+            const chartHeight = height - margin.top - margin.bottom;
+            svg.attr('width', width).attr('height', height);
+            const g = svg.append('g')
+                .attr('transform', `translate(${margin.left},${margin.top})`);
+            const xScale = d3.scaleLinear()
+                .domain(d3.extent(data, d => d.year))
+                .range([0, chartWidth]);
+            const yScale = d3.scaleLinear()
+                .domain([0, d3.max(data, d => d.rate) * 1.1])
+                .range([chartHeight, 0]);
+            g.selectAll('.grid-line-y')
+                .data(yScale.ticks(8))
+                .enter()
+                .append('line')
+                .attr('class', 'grid-line')
+                .attr('x1', 0)
+                .attr('x2', chartWidth)
+                .attr('y1', d => yScale(d))
+                .attr('y2', d => yScale(d));
+            const line = d3.line()
+                .x(d => xScale(d.year))
+                .y(d => yScale(d.rate))
+                .curve(d3.curveMonotoneX);  
+            const area = d3.area()
+                .x(d => xScale(d.year))
+                .y0(chartHeight)
+                .y1(d => yScale(d.rate))
+                .curve(d3.curveMonotoneX);
+            const gradient = svg.append('defs')
+                .append('linearGradient')
+                .attr('id', 'area-gradient')
+                .attr('x1', '0%')
+                .attr('y1', '0%')
+                .attr('x2', '0%')
+                .attr('y2', '100%');
+            gradient.append('stop')
+                .attr('offset', '0%')
+                .attr('stop-color', '#667eea')
+                .attr('stop-opacity', 0.3);
+            gradient.append('stop')
+                .attr('offset', '100%')
+                .attr('stop-color', '#667eea')
+                .attr('stop-opacity', 0.05);
+            g.append('path')
+                .datum(data)
+                .attr('d', area)
+                .attr('fill', 'url(#area-gradient)');
+            g.append('path')
+                .datum(data)
+                .attr('class', 'trend-line')
+                .attr('d', line)
+                .attr('stroke-dasharray', function() {
+                    const length = this.getTotalLength();
+                    return `${length} ${length}`;
+                })
+                .attr('stroke-dashoffset', function() {
+                    return this.getTotalLength();
+                })
+                .transition()
+                .duration(1500)
+                .attr('stroke-dashoffset', 0);
+            const dots = g.selectAll('.trend-dot')
+                .data(data)
+                .enter()
+                .append('circle')
+                .attr('class', 'trend-dot')
+                .attr('cx', d => xScale(d.year))
+                .attr('cy', d => yScale(d.rate))
+                .attr('r', 0)
+                .on('mouseover', function(event, d) {
+                    const tooltip = document.getElementById('tooltip');
+                    document.getElementById('tooltipCountry').textContent = `${d.year}`;
+                    document.getElementById('tooltipValue').textContent = `${d.rate.toFixed(2)}%`;
+                    tooltip.classList.add('visible');
+                    d3.select(this).attr('r', 6);
+                })
+                .on('mousemove', function(event) {
+                    const tooltip = document.getElementById('tooltip');
+                    tooltip.style.left = event.pageX + 'px';
+                    tooltip.style.top = event.pageY + 'px';
+                })
+                .on('mouseout', function() {
+                    document.getElementById('tooltip').classList.remove('visible');
+                    d3.select(this).attr('r', 4);
+                });
+            dots.transition()
+                .delay((d, i) => i * 30)
+                .duration(300)
+                .attr('r', 4);
+            const xAxis = d3.axisBottom(xScale)
+                .tickFormat(d3.format('d'))
+                .ticks(10);
+            g.append('g')
+                .attr('transform', `translate(0,${chartHeight})`)
+                .call(xAxis)
+                .selectAll('text')
+                .attr('class', 'axis-label');
+            const yAxis = d3.axisLeft(yScale)
+                .tickFormat(d => d + '%');
+            g.append('g')
+                .call(yAxis)
+                .selectAll('text')
+                .attr('class', 'axis-label');
+            g.append('text')
+                .attr('x', chartWidth / 2)
+                .attr('y', chartHeight + 45)
+                .attr('text-anchor', 'middle')
+                .attr('class', 'axis-label')
+                .text('Year');
+            g.append('text')
+                .attr('transform', 'rotate(-90)')
+                .attr('x', -chartHeight / 2)
+                .attr('y', -45)
+                .attr('text-anchor', 'middle')
+                .attr('class', 'axis-label')
+                .text('Unemployment Rate (%)');
+        }
+        function setupEventListeners() {
+            document.getElementById('yearSelect').addEventListener('change', e => {
+                currentYear = e.target.value;
+                document.getElementById('yearSelectTable').value = currentYear;
+                document.getElementById('yearSlider').value = availableYears.indexOf(currentYear);
+                document.getElementById('sliderCurrentYear').textContent = currentYear;
+                updateVisualization();
+            });
+            document.getElementById('yearSelectTable').addEventListener('change', e => {
+                currentYear = e.target.value;
+                document.getElementById('yearSelect').value = currentYear;
+                document.getElementById('yearSlider').value = availableYears.indexOf(currentYear);
+                document.getElementById('sliderCurrentYear').textContent = currentYear;
+                updateVisualization();
+            });
+            
+            // Year Slider
+            const yearSlider = document.getElementById('yearSlider');
+            yearSlider.max = availableYears.length - 1;
+            yearSlider.value = availableYears.length - 1;
+            document.getElementById('sliderMinYear').textContent = availableYears[0];
+            document.getElementById('sliderMaxYear').textContent = availableYears[availableYears.length - 1];
+            document.getElementById('sliderCurrentYear').textContent = currentYear;
+            
+            yearSlider.addEventListener('input', function() {
+                const idx = parseInt(this.value);
+                currentYear = availableYears[idx];
+                document.getElementById('yearSelect').value = currentYear;
+                document.getElementById('yearSelectTable').value = currentYear;
+                document.getElementById('sliderCurrentYear').textContent = currentYear;
+                updateVisualization();
+            });
+            
+            // Country Info Panel Close
+            document.getElementById('closePanel').addEventListener('click', function() {
+                document.getElementById('countryInfoPanel').style.display = 'none';
+            });
+            
+            // View Trend from Panel
+            document.getElementById('viewTrendBtn').addEventListener('click', function() {
+                const countryName = document.getElementById('panelCountryName').textContent;
+                let countryCode = '';
+                globalData.forEach((v, k) => {
+                    if (v.name === countryName) countryCode = k;
+                });
+                if (countryCode) {
+                    document.getElementById('countrySelect').value = countryCode;
+                    const trendTab = document.getElementById('trend-tab');
+                    trendTab.click();
+                    setTimeout(() => {
+                        drawTrendChart(countryCode);
+                    }, 100);
+                }
+            });
+            
+            document.getElementById('playBtn').addEventListener('click', () => {
+                if (isPlaying) {
+                    clearInterval(playInterval);
+                    document.getElementById('playBtn').innerHTML = '<i class="bi bi-play-fill"></i> Play';
+                    document.getElementById('playBtnTable').innerHTML = '<i class="bi bi-play-fill"></i> Play';
+                    isPlaying = false;
+                } else {
+                    let idx = availableYears.indexOf(currentYear);
+                    document.getElementById('playBtn').innerHTML = '<i class="bi bi-pause-fill"></i> Pause';
+                    document.getElementById('playBtnTable').innerHTML = '<i class="bi bi-pause-fill"></i> Pause';
+                    isPlaying = true;
+                    playInterval = setInterval(() => {
+                        idx = (idx + 1) % availableYears.length;
+                        currentYear = availableYears[idx];
+                        document.getElementById('yearSelect').value = currentYear;
+                        document.getElementById('yearSelectTable').value = currentYear;
+                        document.getElementById('yearSlider').value = idx;
+                        document.getElementById('sliderCurrentYear').textContent = currentYear;
+                        updateVisualization();
+                    }, 1000);
+                }
+            });
+            
+            document.getElementById('playBtnTable').addEventListener('click', () => {
+                if (isPlaying) {
+                    clearInterval(playInterval);
+                    document.getElementById('playBtn').innerHTML = '<i class="bi bi-play-fill"></i> Play';
+                    document.getElementById('playBtnTable').innerHTML = '<i class="bi bi-play-fill"></i> Play';
+                    isPlaying = false;
+                } else {
+                    let idx = availableYears.indexOf(currentYear);
+                    document.getElementById('playBtn').innerHTML = '<i class="bi bi-pause-fill"></i> Pause';
+                    document.getElementById('playBtnTable').innerHTML = '<i class="bi bi-pause-fill"></i> Pause';
+                    isPlaying = true;
+                    playInterval = setInterval(() => {
+                        idx = (idx + 1) % availableYears.length;
+                        currentYear = availableYears[idx];
+                        document.getElementById('yearSelect').value = currentYear;
+                        document.getElementById('yearSelectTable').value = currentYear;
+                        document.getElementById('yearSlider').value = idx;
+                        document.getElementById('sliderCurrentYear').textContent = currentYear;
+                        updateVisualization();
+                    }, 1000);
+                }
+            });
+            document.getElementById('resetBtn').addEventListener('click', () => {
+                svg.transition().duration(750).call(zoom.transform, d3.zoomIdentity);
+            });
+            document.getElementById('zoomIn').addEventListener('click', () => {
+                svg.transition().duration(200).call(zoom.scaleBy, 1.3);
+            });
+            document.getElementById('zoomOut').addEventListener('click', () => {
+                svg.transition().duration(200).call(zoom.scaleBy, 0.7);
+            });
+            document.getElementById('countrySelect').addEventListener('change', function() {
+                drawTrendChart(this.value);
+            });
+            document.getElementById('mapCountrySelect').addEventListener('change', function() {
+                highlightCountry(this.value);
+            });
+            document.getElementById('searchBox').addEventListener('input', updateTable);
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    const container = document.getElementById('map-viz');
+                    const width = container.clientWidth || 1200;
+                    const height = container.clientHeight || 600;
+                    svg.attr('width', width).attr('height', height).style('display', 'block');
+                    projection.scale(width / 6.5).translate([width / 2, height / 1.8]);
+                    g.selectAll('path').attr('d', path);
+                }, 150);
+            });
+        }
+        window.addEventListener('load', init);
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
