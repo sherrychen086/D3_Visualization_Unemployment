@@ -293,7 +293,7 @@
     <!-- 搜索头部 -->
     <div class="search-header">
         <div class="search-container">
-            <a href="homepage.html" class="logo">
+            <a href="NavigationPage.html" class="logo">
                 <i class="fas fa-chart-line"></i>
                 Data Explorer
             </a>
@@ -301,9 +301,6 @@
                 <i class="fas fa-search"></i>
                 <input type="text" value="Why can't I find a job?" readonly>
             </div>
-            <button class="back-btn" onclick="window.location.href='homepage.html'">
-                <i class="fas fa-arrow-left"></i> Back
-            </button>
             <button class="reset-btn" onclick="resetLinkColors()" title="Reset all links to unvisited state">
                 <i class="fas fa-redo"></i> Reset Links
             </button>
@@ -612,23 +609,12 @@
     <!-- 页脚 -->
     <div class="footer">
         <p>Global Unemployment Data Explorer | Research Platform</p>
-        <div class="footer-links">
-            <a href="homepage.html">Home</a>
-            <a href="#">About</a>
-            <a href="#">Privacy</a>
-            <a href="#">Terms</a>
-            <a href="#">Help</a>
-        </div>
         <p style="margin-top: 12px; font-size: 12px;">Data Source: ILO via World Bank • NTU Data Visualization Course 2024</p>
     </div>
 
     <script>
         // 添加键盘导航
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                window.location.href = 'homepage.html';
-            }
-            
             // 数字键快速访问
             const links = document.querySelectorAll('.result-title a');
             if (e.key >= '1' && e.key <= '5') {
